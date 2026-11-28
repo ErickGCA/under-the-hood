@@ -11,6 +11,10 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { recsysClient } from '../api/recsysClient';
+import type { FunnelInspectResponse } from '../api/types';
+import { EmbeddingsView } from '../features/embeddings/components/EmbeddingsView';
+import { LogQLabView } from '../features/logq-lab/components/LogQLabView';
+import { PlaygroundView } from '../features/playground/components/PlaygroundView';
 import { useTranslation, type Locale } from '../i18n/I18nContext';
 
 export type LabTab = 'playground' | 'embeddings' | 'logq' | 'lessons';
@@ -25,6 +29,7 @@ const TAB_ITEMS: Array<{ id: LabTab; icon: typeof Layers }> = [
 export function App() {
   const { locale, setLocale, t } = useTranslation();
   const [activeTab, setActiveTab] = useState<LabTab>('playground');
+  const [liveFunnel, setLiveFunnel] = useState<FunnelInspectResponse | undefined>(undefined);
 
   const healthQuery = useQuery({
     queryKey: ['health'],
@@ -34,7 +39,7 @@ export function App() {
   const isOnline = healthQuery.isSuccess && healthQuery.data.status === 'ok';
   const isChecking = healthQuery.isLoading;
 
-  const sectionContent: Record<LabTab, { title: string; desc: string }> = {
+  const sectionHeader: Record<LabTab, { title: string; desc: string }> = {
     playground: {
       title: t('sections.playgroundTitle'),
       desc: t('sections.playgroundDesc'),
@@ -53,11 +58,11 @@ export function App() {
     },
   };
 
-  const currentSection = sectionContent[activeTab];
+  const currentSection = sectionHeader[activeTab];
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
-      <header className="border-b border-slate-800 bg-slate-900/80 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-slate-800 bg-slate-900/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/30">
@@ -159,17 +164,24 @@ export function App() {
           </div>
         )}
 
-        <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-xl font-semibold text-white">{currentSection.title}</h2>
+        <div>
+          <h2 className="text-xl font-semibold text-white">{currentSection.title}</h2>
+          <p className="mt-1 max-w-3xl text-sm text-slate-400">{currentSection.desc}</p>
+        </div>
+
+        {activeTab === 'playground' && <PlaygroundView onFunnelUpdated={setLiveFunnel} />}
+        {activeTab === 'embeddings' && <EmbeddingsView liveFunnel={liveFunnel} />}
+        {activeTab === 'logq' && <LogQLabView />}
+        {activeTab === 'lessons' && (
+          <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
             <span className="rounded-full bg-slate-800 px-3 py-1 text-xs font-medium text-emerald-300 ring-1 ring-slate-700">
               {t('status.comingSoonBadge')}
             </span>
-          </div>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-300">
-            {currentSection.desc}
-          </p>
-        </section>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
+              {t('sections.lessonsDesc')}
+            </p>
+          </section>
+        )}
       </main>
     </div>
   );

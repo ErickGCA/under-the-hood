@@ -8,6 +8,8 @@ import { App } from './App';
 describe('App shell', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    vi.spyOn(recsysClient, 'getUsers').mockResolvedValue([]);
+    vi.spyOn(recsysClient, 'getLogQComparison').mockRejectedValue(new Error('Not loaded'));
   });
 
   it('shows API Online status, switches tabs, and toggles language between EN and PT-BR', async () => {
