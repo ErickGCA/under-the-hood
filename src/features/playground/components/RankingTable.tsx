@@ -1,6 +1,7 @@
 import type { RankedItemInspectionDTO } from '../../../api/types';
 import { useTranslation } from '../../../i18n/I18nContext';
 import { getCuisineColor } from '../../../shared/colors';
+import { Button } from '../../../shared/components/Button';
 import { GlossaryTerm } from '../../../shared/components/GlossaryTerm';
 import { formatRankDelta, formatScore } from '../../../shared/formatters';
 
@@ -100,23 +101,21 @@ export function RankingTable({
                   )}
                 </td>
                 <td className="px-3 py-2.5 text-right font-mono text-xs text-neutral-600 tabular-nums">
-                  {item.stage1_score !== null ? formatScore(item.stage1_score) : '—'}
+                  {item.stage1_score !== null ? formatScore(item.stage1_score) : 'N/A'}
                 </td>
                 <td className="px-3 py-2.5 text-right font-mono text-xs font-semibold text-neutral-950 tabular-nums">
                   {formatScore(item.stage2_score)}
                 </td>
                 <td className="py-2.5 pl-3 pr-4 text-right">
-                  <button
-                    type="button"
+                  <Button
                     onClick={(e) => {
                       e.stopPropagation();
                       onSimulateOrder(item);
                     }}
                     disabled={isOrdering}
-                    className="rounded border border-neutral-300 bg-white px-2.5 py-1 text-xs font-medium text-neutral-800 transition-colors hover:border-blue-700 hover:text-blue-700 disabled:opacity-50"
                   >
                     {isOrdering ? t('playground.ordering') : t('playground.simulateOrder')}
-                  </button>
+                  </Button>
                 </td>
               </tr>
             );

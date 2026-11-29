@@ -81,7 +81,7 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
       summary:
         'Fraction of relevant test items that appear anywhere inside the Top-K recommendations.',
       inPipeline:
-        'Measures whether the right item made it into the shortlist — order within Top-K does not affect Recall@K.',
+        'Measures whether the right item made it into the shortlist; order within Top-K does not affect Recall@K.',
       tryIt:
         'Scrub from Epoch 0 to Epoch 12 in the Time Machine to watch Recall@K climb as clusters form.',
     },
@@ -211,7 +211,7 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
       summary:
         'Fração dos itens relevantes do teste que apareceram em qualquer posição dentro do Top-K.',
       inPipeline:
-        'Mede se o item certo entrou na lista curta — a ordem interna no Top-K não muda o Recall@K.',
+        'Mede se o item certo entrou na lista curta; a ordem interna no Top-K não muda o Recall@K.',
       tryIt:
         'Arraste da Época 0 até a Época 12 na Máquina do Tempo para ver o Recall@K subir conforme os clusters se formam.',
     },

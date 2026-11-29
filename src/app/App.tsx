@@ -7,10 +7,19 @@ import { EmbeddingsView } from '../features/embeddings/components/EmbeddingsView
 import { LogQLabView } from '../features/logq-lab/components/LogQLabView';
 import { PlaygroundView } from '../features/playground/components/PlaygroundView';
 import { useTranslation, type Locale } from '../i18n/I18nContext';
+import { Button } from '../shared/components/Button';
+import { Panel } from '../shared/components/Panel';
+import { SegmentedControl } from '../shared/components/SegmentedControl';
+import { StatusNotice } from '../shared/components/StatusNotice';
 
 export type LabTab = 'playground' | 'embeddings' | 'logq' | 'lessons';
 
 const TAB_IDS: LabTab[] = ['playground', 'embeddings', 'logq', 'lessons'];
+
+const LOCALE_OPTIONS: Array<{ value: Locale; label: string }> = [
+  { value: 'en', label: 'EN' },
+  { value: 'pt-BR', label: 'PT-BR' },
+];
 
 export function App() {
   const { locale, setLocale, t } = useTranslation();
@@ -75,30 +84,13 @@ export function App() {
                   : t('app.backendOffline')}
             </span>
 
-            <div
-              className="inline-flex items-center rounded border border-neutral-200 bg-neutral-50 p-0.5"
-              role="group"
-              aria-label={t('app.languageLabel')}
-            >
-              {(['en', 'pt-BR'] as Locale[]).map((code) => {
-                const active = locale === code;
-                return (
-                  <button
-                    key={code}
-                    type="button"
-                    onClick={() => setLocale(code)}
-                    aria-pressed={active}
-                    className={`rounded-sm px-2 py-0.5 font-mono text-[11px] font-medium transition-colors ${
-                      active
-                        ? 'bg-white text-neutral-950 shadow-xs ring-1 ring-neutral-200'
-                        : 'text-neutral-500 hover:text-neutral-900'
-                    }`}
-                  >
-                    {code === 'en' ? 'EN' : 'PT-BR'}
-                  </button>
-                );
-              })}
-            </div>
+            <SegmentedControl
+              options={LOCALE_OPTIONS}
+              value={locale}
+              onChange={setLocale}
+              ariaLabel={t('app.languageLabel')}
+              mono
+            />
           </div>
         </div>
 
@@ -128,23 +120,18 @@ export function App() {
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-7 sm:px-6">
         {!isChecking && !isOnline && (
-          <div
-            role="alert"
-            className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950"
+          <StatusNotice
+            variant="warning"
+            action={
+              <Button variant="secondary" size="md" onClick={() => void healthQuery.refetch()}>
+                <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                {t('status.retry')}
+              </Button>
+            }
           >
-            <div>
-              <p className="font-semibold">{t('status.offlineTitle')}</p>
-              <p className="mt-0.5 text-xs text-amber-800">{t('status.offlineHint')}</p>
-            </div>
-            <button
-              type="button"
-              onClick={() => void healthQuery.refetch()}
-              className="inline-flex items-center gap-1.5 rounded border border-amber-300 bg-white px-3 py-1.5 text-xs font-medium text-amber-950 hover:bg-amber-100"
-            >
-              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-              {t('status.retry')}
-            </button>
-          </div>
+            <p className="font-semibold">{t('status.offlineTitle')}</p>
+            <p className="mt-0.5 text-xs text-amber-800">{t('status.offlineHint')}</p>
+          </StatusNotice>
         )}
 
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-neutral-200 pb-4">
@@ -161,14 +148,14 @@ export function App() {
         {activeTab === 'embeddings' && <EmbeddingsView liveFunnel={liveFunnel} />}
         {activeTab === 'logq' && <LogQLabView />}
         {activeTab === 'lessons' && (
-          <section className="rounded-md border border-neutral-200 bg-white p-6">
+          <Panel>
             <span className="inline-block rounded border border-neutral-200 bg-neutral-100 px-2.5 py-0.5 font-mono text-[11px] font-medium text-neutral-700">
               {t('status.comingSoonBadge')}
             </span>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-neutral-600">
               {t('sections.lessonsDesc')}
             </p>
-          </section>
+          </Panel>
         )}
       </main>
     </div>

@@ -3,6 +3,8 @@ import type { GlossaryKey } from '../../../i18n/glossary';
 import { useTranslation } from '../../../i18n/I18nContext';
 import { getCuisineColor } from '../../../shared/colors';
 import { GlossaryTerm } from '../../../shared/components/GlossaryTerm';
+import { Panel } from '../../../shared/components/Panel';
+import { ProgressBar } from '../../../shared/components/ProgressBar';
 import { formatPercent } from '../../../shared/formatters';
 
 export interface LogQVariantPanelProps {
@@ -36,11 +38,9 @@ export function LogQVariantPanel({ k, variant }: LogQVariantPanelProps) {
   ];
 
   return (
-    <section className="rounded-md border border-neutral-200 bg-white p-5">
-      <div className="flex items-center justify-between gap-2 border-b border-neutral-100 pb-3">
-        <h3 className="text-sm font-semibold text-neutral-950">
-          {variant.use_logq ? t('logq.withLogqTitle') : t('logq.withoutLogqTitle')}
-        </h3>
+    <Panel
+      title={variant.use_logq ? t('logq.withLogqTitle') : t('logq.withoutLogqTitle')}
+      actions={
         <span
           className={`rounded border px-2 py-0.5 font-mono text-[11px] font-medium ${
             variant.use_logq
@@ -50,9 +50,9 @@ export function LogQVariantPanel({ k, variant }: LogQVariantPanelProps) {
         >
           {variant.use_logq ? 'ON' : 'OFF'}
         </span>
-      </div>
-
-      <div className="mt-4 grid grid-cols-2 gap-3">
+      }
+    >
+      <div className="grid grid-cols-2 gap-3">
         {metrics.map((metric) => (
           <div
             key={metric.label}
@@ -97,17 +97,12 @@ export function LogQVariantPanel({ k, variant }: LogQVariantPanelProps) {
                     {t('logq.shareLabel', { pct: item.recommended_pct.toFixed(1) })}
                   </span>
                 </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-100">
-                  <div
-                    className={`h-full ${variant.use_logq ? 'bg-blue-700' : 'bg-neutral-400'}`}
-                    style={{ width: `${barWidth}%` }}
-                  />
-                </div>
+                <ProgressBar percent={barWidth} tone={variant.use_logq ? 'accent' : 'neutral'} />
               </div>
             );
           })}
         </div>
       </div>
-    </section>
+    </Panel>
   );
 }

@@ -85,7 +85,7 @@ export const en = {
     stage1RankBadge: 'S1 #{{rank}}',
     stage1Unranked: 'History',
     deliveryEta: '{{min}} min',
-    openHours: '{{open}}h–{{close}}h',
+    openHours: '{{open}}h to {{close}}h',
     inspectorTitle: 'Item Attribution Inspector',
     inspectorSubtitle: 'Click any row to inspect the 6 Stage-2 cross-features.',
     inspectorMovementUp: 'Climbed {{delta}} spots from Stage-1 #{{s1}} to #{{s2}}.',

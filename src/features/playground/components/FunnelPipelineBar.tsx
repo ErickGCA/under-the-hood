@@ -2,6 +2,8 @@ import type { FunnelInspectResponse } from '../../../api/types';
 import type { GlossaryKey } from '../../../i18n/glossary';
 import { useTranslation } from '../../../i18n/I18nContext';
 import { GlossaryTerm } from '../../../shared/components/GlossaryTerm';
+import { Panel } from '../../../shared/components/Panel';
+import { ProgressBar } from '../../../shared/components/ProgressBar';
 import { formatMs } from '../../../shared/formatters';
 
 export interface FunnelPipelineBarProps {
@@ -52,12 +54,10 @@ export function FunnelPipelineBar({ funnel }: FunnelPipelineBarProps) {
   const totalSafe = Math.max(timings.total_ms, 0.01);
 
   return (
-    <section className="overflow-hidden rounded-md border border-neutral-200 bg-white">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 px-5 py-3">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-600">
-          {t('playground.pipelineTitle')}
-        </h3>
-
+    <Panel
+      padded={false}
+      title={t('playground.pipelineTitle')}
+      actions={
         <div className="flex items-center gap-3 font-mono text-xs tabular-nums">
           <span
             className={`inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-medium ${
@@ -74,8 +74,8 @@ export function FunnelPipelineBar({ funnel }: FunnelPipelineBarProps) {
             {t('playground.totalLatency', { ms: formatMs(timings.total_ms) })}
           </span>
         </div>
-      </div>
-
+      }
+    >
       <div className="grid grid-cols-1 divide-y divide-neutral-200 md:grid-cols-5 md:divide-x md:divide-y-0">
         {stages.map((stage) => {
           const widthPct = Math.min(100, Math.max(4, (stage.ms / totalSafe) * 100));
@@ -94,13 +94,13 @@ export function FunnelPipelineBar({ funnel }: FunnelPipelineBarProps) {
                 </p>
                 <p className="mt-0.5 font-mono text-[11px] text-neutral-500">{stage.meta}</p>
               </div>
-              <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-neutral-100">
-                <div className="h-full bg-blue-700" style={{ width: `${widthPct}%` }} />
+              <div className="mt-3">
+                <ProgressBar percent={widthPct} size="xs" />
               </div>
             </div>
           );
         })}
       </div>
-    </section>
+    </Panel>
   );
 }

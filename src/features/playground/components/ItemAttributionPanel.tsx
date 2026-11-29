@@ -3,6 +3,8 @@ import type { TranslationKey } from '../../../i18n/en';
 import { useTranslation } from '../../../i18n/I18nContext';
 import { getCuisineColor } from '../../../shared/colors';
 import { GlossaryTerm } from '../../../shared/components/GlossaryTerm';
+import { Panel } from '../../../shared/components/Panel';
+import { ProgressBar } from '../../../shared/components/ProgressBar';
 
 export interface ItemAttributionPanelProps {
   item: RankedItemInspectionDTO | null;
@@ -22,14 +24,13 @@ export function ItemAttributionPanel({ item }: ItemAttributionPanelProps) {
 
   if (!item) {
     return (
-      <aside className="rounded-md border border-neutral-200 bg-white p-5">
-        <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-600">
-          <GlossaryTerm term="crossFeatures">{t('playground.inspectorTitle')}</GlossaryTerm>
-        </h4>
-        <p className="mt-2 text-xs leading-relaxed text-neutral-500">
+      <Panel
+        title={<GlossaryTerm term="crossFeatures">{t('playground.inspectorTitle')}</GlossaryTerm>}
+      >
+        <p className="text-xs leading-relaxed text-neutral-500">
           {t('playground.inspectorSubtitle')}
         </p>
-      </aside>
+      </Panel>
     );
   }
 
@@ -51,17 +52,15 @@ export function ItemAttributionPanel({ item }: ItemAttributionPanelProps) {
           : t('playground.inspectorMovementSame', { s2: item.stage2_rank });
 
   return (
-    <aside className="rounded-md border border-neutral-200 bg-white p-5">
-      <div className="flex items-center justify-between gap-2">
-        <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-600">
-          <GlossaryTerm term="crossFeatures">{t('playground.inspectorTitle')}</GlossaryTerm>
-        </h4>
+    <Panel
+      title={<GlossaryTerm term="crossFeatures">{t('playground.inspectorTitle')}</GlossaryTerm>}
+      actions={
         <span className="font-mono text-xs font-semibold text-neutral-900">
           #{item.stage2_rank}
         </span>
-      </div>
-
-      <div className="mt-3 border-b border-neutral-100 pb-3">
+      }
+    >
+      <div className="border-b border-neutral-100 pb-3">
         <p className="text-sm font-semibold text-neutral-950">{item.restaurant.name}</p>
         <div className="mt-1 flex items-center gap-2 text-xs text-neutral-600">
           <span
@@ -93,16 +92,11 @@ export function ItemAttributionPanel({ item }: ItemAttributionPanelProps) {
                   {value.toFixed(3)}
                 </span>
               </div>
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-100">
-                <div
-                  className={`h-full ${value < 0 ? 'bg-rose-600' : 'bg-blue-700'}`}
-                  style={{ width: `${pct}%` }}
-                />
-              </div>
+              <ProgressBar percent={pct} tone={value < 0 ? 'danger' : 'accent'} />
             </div>
           );
         })}
       </div>
-    </aside>
+    </Panel>
   );
 }

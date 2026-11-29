@@ -1,6 +1,8 @@
 import type { RecommendRequest, UserSummaryDTO } from '../../../api/types';
 import { useTranslation } from '../../../i18n/I18nContext';
+import { Button } from '../../../shared/components/Button';
 import { GlossaryTerm } from '../../../shared/components/GlossaryTerm';
+import { Panel } from '../../../shared/components/Panel';
 
 export interface PlaygroundControlsProps {
   users: UserSummaryDTO[];
@@ -26,57 +28,43 @@ export function PlaygroundControls({
   const selectedUser = users.find((u) => u.user_id === params.user_id);
 
   return (
-    <section className="rounded-md border border-neutral-200 bg-white">
+    <Panel padded={false}>
       {/* Quick Experiments Strip */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 bg-neutral-50/80 px-5 py-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-500">
             {t('playground.experimentsTitle')}
           </span>
-          <button
-            type="button"
-            onClick={onEvictCache}
-            disabled={!params.user_id || isEvictingCache}
-            className="rounded border border-neutral-300 bg-white px-2.5 py-1 text-xs font-medium text-neutral-800 transition-colors hover:border-blue-700 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
-          >
+          <Button onClick={onEvictCache} disabled={!params.user_id || isEvictingCache}>
             {isEvictingCache ? t('playground.evictingCache') : t('playground.expCacheMiss')}
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
             onClick={() => onChange({ ...params, diversity_lambda: 0.65, max_per_category: 2 })}
-            className="rounded border border-neutral-300 bg-white px-2.5 py-1 text-xs font-medium text-neutral-800 transition-colors hover:border-blue-700 hover:text-blue-700"
           >
             {t('playground.expDiversity')}
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
             onClick={() => onChange({ ...params, diversity_lambda: 0, max_per_category: null })}
-            className="rounded border border-neutral-300 bg-white px-2.5 py-1 text-xs font-medium text-neutral-800 transition-colors hover:border-blue-700 hover:text-blue-700"
           >
             {t('playground.expPureRelevance')}
-          </button>
-          <button
-            type="button"
-            onClick={() => onChange({ ...params, hour_of_day: 3 })}
-            className="rounded border border-neutral-300 bg-white px-2.5 py-1 text-xs font-medium text-neutral-800 transition-colors hover:border-blue-700 hover:text-blue-700"
-          >
+          </Button>
+          <Button onClick={() => onChange({ ...params, hour_of_day: 3 })}>
             {t('playground.expLateNight')}
-          </button>
+          </Button>
         </div>
 
-        <button
-          type="button"
+        <Button
+          variant="ghost"
           onClick={onEvictCache}
           disabled={!params.user_id || isEvictingCache}
-          className="font-mono text-xs text-neutral-600 underline decoration-neutral-300 underline-offset-4 transition-colors hover:text-neutral-950 disabled:opacity-50"
+          className="font-mono"
         >
           {t('playground.evictCacheButton')}
-        </button>
+        </Button>
       </div>
 
       {/* Parameter Grid */}
       <div className="grid grid-cols-1 gap-5 p-5 md:grid-cols-2 lg:grid-cols-3">
-        {/* User Profile */}
         <div className="space-y-1.5">
           <label htmlFor="user-select" className="block text-xs font-medium text-neutral-700">
             {t('playground.userLabel')}
@@ -89,7 +77,7 @@ export function PlaygroundControls({
           >
             {users.map((user) => (
               <option key={user.user_id} value={user.user_id}>
-                {user.user_id} — {user.preferred_cuisine} (${user.avg_ticket.toFixed(0)})
+                {user.user_id} · {user.preferred_cuisine} (${user.avg_ticket.toFixed(0)})
               </option>
             ))}
           </select>
@@ -103,7 +91,6 @@ export function PlaygroundControls({
           )}
         </div>
 
-        {/* Hour of Day */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs">
             <label htmlFor="hour-slider" className="font-medium text-neutral-700">
@@ -124,13 +111,12 @@ export function PlaygroundControls({
           />
         </div>
 
-        {/* Day of Week */}
         <div className="space-y-1.5">
           <span className="block text-xs font-medium text-neutral-700">
             {t('playground.dayLabel')}
           </span>
           <div
-            className="grid grid-cols-7 overflow-hidden rounded border border-neutral-300 divide-x divide-neutral-200"
+            className="grid grid-cols-7 divide-x divide-neutral-200 overflow-hidden rounded border border-neutral-300"
             role="group"
             aria-label={t('playground.dayLabel')}
           >
@@ -156,7 +142,6 @@ export function PlaygroundControls({
           </div>
         </div>
 
-        {/* Top-K */}
         <div className="space-y-1.5">
           <label htmlFor="topk-select" className="block text-xs font-medium text-neutral-700">
             {t('playground.topKLabel')}
@@ -175,7 +160,6 @@ export function PlaygroundControls({
           </select>
         </div>
 
-        {/* MMR Diversity */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs">
             <label htmlFor="diversity-slider" className="font-medium text-neutral-700">
@@ -197,7 +181,6 @@ export function PlaygroundControls({
           />
         </div>
 
-        {/* Max per Category */}
         <div className="space-y-1.5">
           <label
             htmlFor="max-category-select"
@@ -224,6 +207,6 @@ export function PlaygroundControls({
           </select>
         </div>
       </div>
-    </section>
+    </Panel>
   );
 }

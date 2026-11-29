@@ -26,3 +26,7 @@ Avoid generic "AI-generated" UI tropes (dark neon rainbows, gradients, glowing r
 4. **Progressive Disclosure & Interactive Learning**:
    - Wrap technical RecSys terms (`Two-Tower`, `FAISS`, `Stage-2 MLP`, `MMR`, `LogQ`, `Recall@K`, `NDCG@K`, `PCA 2D`, `Redis Cache`, `Cross-Features`) in `<GlossaryTerm />` so users can hover or focus to read plain-language intuition and experiment cues.
    - Prefer compact, high-density tables and master-detail inspectors over repetitive floating card grids.
+5. **Reusable UI Primitives (`src/shared/components/`)**:
+   - Always compose screens from shared primitives: `Panel`, `Button`, `StatusNotice`, `SegmentedControl`, `ProgressBar`, and `GlossaryTerm`. Never duplicate container borders, button variants, or loading/error banners inline.
+6. **Copy Hygiene**:
+   - Never use em-dashes (`—`) or en-dashes (`–`) anywhere in UI copy, glossary definitions, or placeholders. Use standard punctuation (`:`, `;`, `·`, `to`/`às`, or `N/A`).

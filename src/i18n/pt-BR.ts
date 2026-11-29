@@ -87,7 +87,7 @@ export const ptBR: Translations = {
     stage1RankBadge: 'E1 #{{rank}}',
     stage1Unranked: 'Histórico',
     deliveryEta: '{{min}} min',
-    openHours: '{{open}}h–{{close}}h',
+    openHours: '{{open}}h às {{close}}h',
     inspectorTitle: 'Inspetor de Atribuição do Item',
     inspectorSubtitle:
       'Clique em qualquer linha para inspecionar as 6 cross-features do Estágio 2.',

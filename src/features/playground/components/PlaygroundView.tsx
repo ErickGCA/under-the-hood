@@ -5,6 +5,7 @@ import type {
   RecommendRequest,
 } from '../../../api/types';
 import { useTranslation } from '../../../i18n/I18nContext';
+import { StatusNotice } from '../../../shared/components/StatusNotice';
 import {
   useCreateOrderMutation,
   useEvictCacheMutation,
@@ -93,19 +94,11 @@ export function PlaygroundView({ onFunnelUpdated }: PlaygroundViewProps) {
   };
 
   if (usersQuery.isLoading) {
-    return (
-      <div className="rounded-md border border-neutral-200 bg-white p-8 text-center text-sm text-neutral-500">
-        {t('status.loading')}
-      </div>
-    );
+    return <StatusNotice variant="loading">{t('status.loading')}</StatusNotice>;
   }
 
   if (usersQuery.isError) {
-    return (
-      <div className="rounded-md border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800">
-        {t('status.errorGeneric')}
-      </div>
-    );
+    return <StatusNotice variant="error">{t('status.errorGeneric')}</StatusNotice>;
   }
 
   return (
@@ -118,25 +111,14 @@ export function PlaygroundView({ onFunnelUpdated }: PlaygroundViewProps) {
         isEvictingCache={evictCacheMutation.isPending}
       />
 
-      {toast && (
-        <div
-          role="status"
-          className="rounded-md border border-blue-200 bg-blue-50 px-4 py-2.5 font-mono text-xs text-blue-950"
-        >
-          {toast}
-        </div>
-      )}
+      {toast && <StatusNotice variant="info">{toast}</StatusNotice>}
 
       {funnelQuery.isLoading && (
-        <div className="rounded-md border border-neutral-200 bg-white p-8 text-center text-sm text-neutral-500">
-          {t('status.loading')}
-        </div>
+        <StatusNotice variant="loading">{t('status.loading')}</StatusNotice>
       )}
 
       {funnelQuery.isError && (
-        <div className="rounded-md border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800">
-          {t('status.errorGeneric')}
-        </div>
+        <StatusNotice variant="error">{t('status.errorGeneric')}</StatusNotice>
       )}
 
       {funnelQuery.data && (
@@ -154,9 +136,7 @@ export function PlaygroundView({ onFunnelUpdated }: PlaygroundViewProps) {
             </div>
 
             {rankedItems.length === 0 ? (
-              <div className="rounded-md border border-neutral-200 bg-white p-8 text-center text-sm text-neutral-500">
-                {t('playground.emptyResults')}
-              </div>
+              <StatusNotice variant="empty">{t('playground.emptyResults')}</StatusNotice>
             ) : (
               <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
                 <div className="lg:col-span-8">
