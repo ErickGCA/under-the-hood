@@ -19,6 +19,7 @@ Built with **Vite + React + TypeScript (`strict`) + Tailwind CSS v4 + TanStack Q
 - [ADR 001: One Hub Frontend, One Backend Repository per Track](docs/adr/001-hub-and-track-repositories.md): Why the hub and track backends live in separate repositories.
 - [Common Track Contract (Draft)](docs/track-contract.md): Shared HTTP surface for future track backends.
 - [Frontend Architecture](docs/architecture.md): Feature-based modular React structure and design system primitives.
+- [Recommendation Systems Technical Design (`food-recsys/docs/design.md`)](https://github.com/ErickGCA/food-recsys/blob/main/docs/design.md): Decision-by-decision architecture write-up for the RecSys backend track.
 
 ## Prerequisites
 
@@ -30,6 +31,7 @@ Built with **Vite + React + TypeScript (`strict`) + Tailwind CSS v4 + TanStack Q
 ```bash
 cp .env.example .env
 npm install
+bash scripts/install-hooks.sh
 npm run dev
 ```
 
@@ -41,6 +43,6 @@ Open `http://localhost:5173`.
 npm run lint
 npm run format:check
 npm run typecheck
-npm run test
+npm run test:coverage
 npm run build
 ```
