@@ -6,6 +6,7 @@ import { Panel } from '../../../shared/components/Panel';
 
 export interface PlaygroundControlsProps {
   users: UserSummaryDTO[];
+  liveUser?: UserSummaryDTO;
   params: RecommendRequest;
   onChange: (next: RecommendRequest) => void;
   onEvictCache: () => void;
@@ -18,6 +19,7 @@ const MAX_PER_CATEGORY_OPTIONS: Array<number | null> = [null, 1, 2, 3, 5];
 
 export function PlaygroundControls({
   users,
+  liveUser,
   params,
   onChange,
   onEvictCache,
@@ -25,7 +27,10 @@ export function PlaygroundControls({
 }: PlaygroundControlsProps) {
   const { t } = useTranslation();
 
-  const selectedUser = users.find((u) => u.user_id === params.user_id);
+  const selectedUser =
+    liveUser && liveUser.user_id === params.user_id
+      ? liveUser
+      : users.find((u) => u.user_id === params.user_id);
 
   return (
     <Panel padded={false}>

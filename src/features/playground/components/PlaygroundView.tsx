@@ -105,6 +105,7 @@ export function PlaygroundView({ onFunnelUpdated }: PlaygroundViewProps) {
     <div className="space-y-5">
       <PlaygroundControls
         users={usersQuery.data ?? []}
+        liveUser={funnelQuery.data?.user}
         params={{ ...params, user_id: effectiveUserId }}
         onChange={setParams}
         onEvictCache={handleEvictCache}

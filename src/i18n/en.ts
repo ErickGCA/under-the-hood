@@ -37,9 +37,23 @@ export const en = {
     logqTitle: 'LogQ Popularity Bias A/B',
     logqDesc:
       'Compare Two-Tower retrieval trained with and without Google LogQ sampling bias correction across Recall@K, NDCG@K, catalog coverage, and head concentration.',
-    lessonsTitle: 'Guided Learning Tracks (v2)',
+    lessonsTitle: 'Guided Learning Tracks',
     lessonsDesc:
-      'Four interactive hands-on tracks covering Embeddings, Two-Tower + FAISS scalability, Popularity Bias & LogQ, and Multi-Stage Ranking & Diversity.',
+      'Four hands-on tracks connecting RecSys theory directly to the live Two-Tower, FAISS, Stage-2 Ranker, and LogQ panels.',
+  },
+  lessons: {
+    progressTitle: 'Track Progress',
+    progressSummary: '{{done}} of {{total}} steps completed',
+    minutesLabel: '{{min}} min',
+    completedBadge: 'Done',
+    conceptTitle: 'Core Intuition',
+    relatedTerms: 'Key Terms (hover to inspect)',
+    handsOnTitle: 'Hands-On Steps',
+    openInLab: 'Open in {{tab}}',
+    quizTitle: 'Quick Check',
+    quizCorrect: 'Correct.',
+    quizIncorrect: 'Not quite.',
+    resetProgress: 'Reset progress',
   },
   playground: {
     controlsTitle: 'Request Context',

@@ -39,9 +39,23 @@ export const ptBR: Translations = {
     logqTitle: 'Comparativo A/B de Viés de Popularidade (LogQ)',
     logqDesc:
       'Compare a recuperação Two-Tower treinada com e sem correção LogQ em Recall@K, NDCG@K, cobertura de catálogo e concentração de popularidade.',
-    lessonsTitle: 'Trilhas Guiadas de Aprendizado (v2)',
+    lessonsTitle: 'Trilhas Guiadas de Aprendizado',
     lessonsDesc:
-      'Quatro trilhas práticas interativas cobrindo Embeddings, escalabilidade Two-Tower + FAISS, Viés de Popularidade & LogQ e Ranking Multi-Estágio & Diversidade.',
+      'Quatro trilhas práticas conectando a teoria de RecSys diretamente aos painéis ao vivo de Two-Tower, FAISS, Ranker Estágio 2 e LogQ.',
+  },
+  lessons: {
+    progressTitle: 'Progresso das Trilhas',
+    progressSummary: '{{done}} de {{total}} passos concluídos',
+    minutesLabel: '{{min}} min',
+    completedBadge: 'Concluída',
+    conceptTitle: 'Intuição Central',
+    relatedTerms: 'Termos-chave (passe o mouse para inspecionar)',
+    handsOnTitle: 'Passos Práticos',
+    openInLab: 'Abrir em {{tab}}',
+    quizTitle: 'Check de Entendimento',
+    quizCorrect: 'Correto.',
+    quizIncorrect: 'Quase lá.',
+    resetProgress: 'Zerar progresso',
   },
   playground: {
     controlsTitle: 'Contexto da Requisição',

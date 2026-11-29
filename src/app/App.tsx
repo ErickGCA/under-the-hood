@@ -4,11 +4,11 @@ import { useState } from 'react';
 import { recsysClient } from '../api/recsysClient';
 import type { FunnelInspectResponse } from '../api/types';
 import { EmbeddingsView } from '../features/embeddings/components/EmbeddingsView';
+import { LessonsView } from '../features/lessons/components/LessonsView';
 import { LogQLabView } from '../features/logq-lab/components/LogQLabView';
 import { PlaygroundView } from '../features/playground/components/PlaygroundView';
 import { useTranslation, type Locale } from '../i18n/I18nContext';
 import { Button } from '../shared/components/Button';
-import { Panel } from '../shared/components/Panel';
 import { SegmentedControl } from '../shared/components/SegmentedControl';
 import { StatusNotice } from '../shared/components/StatusNotice';
 
@@ -147,16 +147,7 @@ export function App() {
         {activeTab === 'playground' && <PlaygroundView onFunnelUpdated={setLiveFunnel} />}
         {activeTab === 'embeddings' && <EmbeddingsView liveFunnel={liveFunnel} />}
         {activeTab === 'logq' && <LogQLabView />}
-        {activeTab === 'lessons' && (
-          <Panel>
-            <span className="inline-block rounded border border-neutral-200 bg-neutral-100 px-2.5 py-0.5 font-mono text-[11px] font-medium text-neutral-700">
-              {t('status.comingSoonBadge')}
-            </span>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-neutral-600">
-              {t('sections.lessonsDesc')}
-            </p>
-          </Panel>
-        )}
+        {activeTab === 'lessons' && <LessonsView onNavigateTab={setActiveTab} />}
       </main>
     </div>
   );
