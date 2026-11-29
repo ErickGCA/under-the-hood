@@ -8,10 +8,11 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"*.md\" package.json tsconfig.json",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"*.md\" package.json tsconfig.json",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" README.md AGENTS.md CLAUDE.md \"docs/**/*.md\" package.json tsconfig.json",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" README.md AGENTS.md CLAUDE.md \"docs/**/*.md\" package.json tsconfig.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:watch": "vitest"
   },
   "dependencies": {
@@ -30,6 +31,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "@vitest/coverage-v8": "^3.2.7",
     "eslint": "^9.20.0",
     "eslint-config-prettier": "^10.0.1",
     "eslint-plugin-react-hooks": "^5.1.0",

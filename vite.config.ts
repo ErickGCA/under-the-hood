@@ -12,5 +12,17 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
     css: true,
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'lcov'],
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/**/*.test.{ts,tsx}', 'src/test/**', 'src/main.tsx', 'src/vite-env.d.ts', 'src/api/types.ts'],
+      thresholds: {
+        lines: 85,
+        statements: 85,
+        branches: 70,
+        functions: 70,
+      },
+    },
   },
 });

@@ -4,12 +4,12 @@
 
 ## Required Endpoints
 
-| Method | Path | Purpose |
-| :--- | :--- | :--- |
-| `GET` | `/health` | Liveness probe returning `200 OK` with `{"status": "ok"}`. |
-| `GET` | `/meta` | Track metadata: `track_id`, `display_name`, `backend_version`, `contract_version`, and the list of `lessons` supported by this backend. |
-| `GET` | `/openapi.json` | Published OpenAPI 3.x specification for typed client generation. |
-| `GET` / `POST` | `/inspect/*` | Track-specific inspection endpoints powering the interactive visual panels. |
+| Method         | Path            | Purpose                                                                                                                                 |
+| :------------- | :-------------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET`          | `/health`       | Liveness probe returning `200 OK` with `{"status": "ok"}`.                                                                              |
+| `GET`          | `/meta`         | Track metadata: `track_id`, `display_name`, `backend_version`, `contract_version`, and the list of `lessons` supported by this backend. |
+| `GET`          | `/openapi.json` | Published OpenAPI 3.x specification for typed client generation.                                                                        |
+| `GET` / `POST` | `/inspect/*`    | Track-specific inspection endpoints powering the interactive visual panels.                                                             |
 
 ## Draft `GET /meta` Response Shape
 
@@ -19,12 +19,7 @@
   "display_name": "Recommendation Systems",
   "backend_version": "0.1.0",
   "contract_version": "0.1-draft",
-  "lessons": [
-    "embeddings",
-    "two-tower-faiss",
-    "popularity-logq",
-    "ranking-diversity"
-  ]
+  "lessons": ["embeddings", "two-tower-faiss", "popularity-logq", "ranking-diversity"]
 }
 ```
 

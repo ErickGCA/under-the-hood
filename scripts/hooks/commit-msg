@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MSG_FILE="$1"
+
+node scripts/check-commit-msg.mjs "$MSG_FILE"
+node scripts/check-test-presence.mjs --commit-msg-file "$MSG_FILE"
