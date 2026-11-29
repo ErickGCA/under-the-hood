@@ -1,13 +1,29 @@
-# Food RecSys Lab
+# Under the Hood (`food-recsys-lab`)
 
-Interactive **Visual Learning Lab & RecSys Playground** for the [`food-recsys`](https://github.com/ErickGCA/food-recsys) Two-Tower + FAISS + Stage-2 Ranker backend.
+**Under the Hood** is an open-source, interactive learning lab built to let software and ML engineers inspect how real production systems behave from the inside. Instead of static diagrams, each track pairs a live backend with interactive visualizations, inline glossary explanations, and hands-on guided lessons.
 
-Built with **Vite + React + TypeScript (`strict`) + Tailwind CSS v4 + TanStack Query**, with full **English (`en`)** and **Brazilian Portuguese (`pt-BR`)** internationalization.
+Built with **Vite + React + TypeScript (`strict`) + Tailwind CSS v4 + TanStack Query + Radix UI**, with full **English (`en`)** and **Brazilian Portuguese (`pt-BR`)** internationalization.
+
+<!-- TODO: Add lab screenshot or walkthrough GIF here once captured by the maintainer. -->
+
+## Tracks
+
+| Track                      | Status    | Backend Repository                                                | What You Inspect                                                                                                                                                         |
+| :------------------------- | :-------- | :---------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Recommendation Systems** | Available | [`ErickGCA/food-recsys`](https://github.com/ErickGCA/food-recsys) | Two-Tower neural retrieval, FAISS search, Stage-2 MLP re-ranking, MMR diversity, Redis feature cache latency, 2D PCA Training Time Machine, and LogQ popularity bias A/B |
+| **Distributed Systems**    | Planned   | TBD                                                               | Scope to be defined (Phase 5)                                                                                                                                            |
+
+## Architecture & Roadmap
+
+- [Roadmap](docs/roadmap.md): Multi-track hub phases (track registry, common contract, zero-setup demo mode, template repo, second track).
+- [ADR 001: One Hub Frontend, One Backend Repository per Track](docs/adr/001-hub-and-track-repositories.md): Why the hub and track backends live in separate repositories.
+- [Common Track Contract (Draft)](docs/track-contract.md): Shared HTTP surface for future track backends.
+- [Frontend Architecture](docs/architecture.md): Feature-based modular React structure and design system primitives.
 
 ## Prerequisites
 
 - Node.js 22+ and `npm`
-- The [`food-recsys`](https://github.com/ErickGCA/food-recsys) FastAPI backend running locally on `http://localhost:8000`
+- For live Recommendation Systems inspection: the [`food-recsys`](https://github.com/ErickGCA/food-recsys) FastAPI backend running locally on `http://localhost:8000`
 
 ## Getting Started
 
@@ -28,7 +44,3 @@ npm run typecheck
 npm run test
 npm run build
 ```
-
-## Architecture
-
-See [docs/architecture.md](docs/architecture.md) and [AGENTS.md](AGENTS.md).
