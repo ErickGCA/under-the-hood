@@ -46,3 +46,8 @@ npm run typecheck
 npm run test:coverage
 npm run build
 ```
+
+## License
+
+- **Code:** [MIT License](LICENSE)
+- **Educational content (guided lessons, glossary, and docs):** [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
