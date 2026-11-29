@@ -70,7 +70,7 @@ describe('PlaygroundView', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders funnel stages, expands cross-features, simulates an order, and evicts cache', async () => {
+  it('renders funnel table, shows attribution inspector, simulates an order, and evicts cache', async () => {
     vi.spyOn(recsysClient, 'getUsers').mockResolvedValue([
       { user_id: 'u_001', avg_ticket: 50, preferred_cuisine: 'produce' },
     ]);
@@ -93,13 +93,13 @@ describe('PlaygroundView', () => {
     const user = userEvent.setup();
     renderWithProviders(<PlaygroundView />);
 
-    expect(await screen.findByText('Organic Bananas')).toBeInTheDocument();
-    expect(screen.getAllByText('Redis Cache HIT').length).toBeGreaterThanOrEqual(1);
+    expect((await screen.findAllByText('Organic Bananas')).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('Redis HIT').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('+3')).toBeInTheDocument();
 
-    // Expand 6 cross-features drawer
-    await user.click(screen.getByRole('button', { name: /Inspect 6 Cross-Features/i }));
+    // First item is auto-selected in the Item Attribution Inspector
     expect(screen.getByText('Cuisine Match')).toBeInTheDocument();
+    expect(screen.getByText(/Climbed 3 spots from Stage-1 #4 to #1/i)).toBeInTheDocument();
 
     // Simulate + Order
     await user.click(screen.getByRole('button', { name: /\+ Order/i }));
@@ -112,7 +112,7 @@ describe('PlaygroundView', () => {
       'Order recorded for Organic Bananas',
     );
 
-    // Evict Redis Cache
+    // Evict Redis Cache via Quick Experiment or button
     await user.click(screen.getByRole('button', { name: /Evict Redis Cache/i }));
     expect(evictSpy).toHaveBeenCalledWith('u_001');
     expect(await screen.findByRole('status')).toHaveTextContent('Redis cache evicted for u_001');

@@ -26,12 +26,12 @@ describe('I18nProvider & useTranslation', () => {
     );
 
     expect(screen.getByTestId('locale')).toHaveTextContent('en');
-    expect(screen.getByTestId('title')).toHaveTextContent('Funnel Playground');
+    expect(screen.getByTestId('title')).toHaveTextContent('Funnel X-Ray');
 
     await user.click(screen.getByRole('button', { name: 'Switch PT' }));
 
     expect(screen.getByTestId('locale')).toHaveTextContent('pt-BR');
-    expect(screen.getByTestId('title')).toHaveTextContent('Funil Interativo');
+    expect(screen.getByTestId('title')).toHaveTextContent('Raio-X do Funil');
     expect(window.localStorage.getItem('food-recsys-lab.locale')).toBe('pt-BR');
   });
 });

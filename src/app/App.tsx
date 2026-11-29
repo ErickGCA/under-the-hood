@@ -1,14 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import {
-  Activity,
-  BookOpen,
-  FlaskConical,
-  Globe,
-  Layers,
-  RefreshCw,
-  Scale,
-  Sparkles,
-} from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import { useState } from 'react';
 import { recsysClient } from '../api/recsysClient';
 import type { FunnelInspectResponse } from '../api/types';
@@ -19,12 +10,7 @@ import { useTranslation, type Locale } from '../i18n/I18nContext';
 
 export type LabTab = 'playground' | 'embeddings' | 'logq' | 'lessons';
 
-const TAB_ITEMS: Array<{ id: LabTab; icon: typeof Layers }> = [
-  { id: 'playground', icon: Layers },
-  { id: 'embeddings', icon: Sparkles },
-  { id: 'logq', icon: Scale },
-  { id: 'lessons', icon: BookOpen },
-];
+const TAB_IDS: LabTab[] = ['playground', 'embeddings', 'logq', 'lessons'];
 
 export function App() {
   const { locale, setLocale, t } = useTranslation();
@@ -61,31 +47,27 @@ export function App() {
   const currentSection = sectionHeader[activeTab];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      <header className="sticky top-0 z-20 border-b border-slate-800 bg-slate-900/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/30">
-              <FlaskConical className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <div>
-              <h1 className="text-lg font-semibold tracking-tight text-white">{t('app.title')}</h1>
-              <p className="text-xs text-slate-400">{t('app.subtitle')}</p>
-            </div>
+    <div className="min-h-screen bg-neutral-50 text-neutral-900">
+      <header className="sticky top-0 z-20 border-b border-neutral-200 bg-white">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+          <div className="flex items-baseline gap-3">
+            <h1 className="text-base font-semibold tracking-tight text-neutral-950">
+              {t('app.title')}
+            </h1>
+            <span className="hidden text-xs text-neutral-500 md:inline">{t('app.subtitle')}</span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <span
               role="status"
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ring-1 ${
-                isChecking
-                  ? 'bg-slate-800 text-slate-300 ring-slate-700'
-                  : isOnline
-                    ? 'bg-emerald-500/15 text-emerald-300 ring-emerald-500/30'
-                    : 'bg-rose-500/15 text-rose-300 ring-rose-500/30'
-              }`}
+              className="inline-flex items-center gap-2 font-mono text-xs text-neutral-600"
             >
-              <Activity className="h-3.5 w-3.5" aria-hidden="true" />
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  isChecking ? 'bg-neutral-400' : isOnline ? 'bg-emerald-600' : 'bg-rose-600'
+                }`}
+                aria-hidden="true"
+              />
               {isChecking
                 ? t('app.backendChecking')
                 : isOnline
@@ -94,11 +76,10 @@ export function App() {
             </span>
 
             <div
-              className="inline-flex items-center rounded-lg border border-slate-700 bg-slate-950 p-0.5"
+              className="inline-flex items-center rounded border border-neutral-200 bg-neutral-50 p-0.5"
               role="group"
               aria-label={t('app.languageLabel')}
             >
-              <Globe className="mx-2 h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
               {(['en', 'pt-BR'] as Locale[]).map((code) => {
                 const active = locale === code;
                 return (
@@ -107,10 +88,10 @@ export function App() {
                     type="button"
                     onClick={() => setLocale(code)}
                     aria-pressed={active}
-                    className={`rounded-md px-2.5 py-1 text-xs font-medium transition ${
+                    className={`rounded-sm px-2 py-0.5 font-mono text-[11px] font-medium transition-colors ${
                       active
-                        ? 'bg-emerald-500 text-slate-950'
-                        : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                        ? 'bg-white text-neutral-950 shadow-xs ring-1 ring-neutral-200'
+                        : 'text-neutral-500 hover:text-neutral-900'
                     }`}
                   >
                     {code === 'en' ? 'EN' : 'PT-BR'}
@@ -121,21 +102,23 @@ export function App() {
           </div>
         </div>
 
-        <nav className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 sm:px-6" aria-label="Lab">
-          {TAB_ITEMS.map(({ id, icon: Icon }) => {
+        <nav
+          className="mx-auto flex max-w-7xl gap-6 overflow-x-auto border-t border-neutral-100 px-4 sm:px-6"
+          aria-label="Lab"
+        >
+          {TAB_IDS.map((id) => {
             const active = activeTab === id;
             return (
               <button
                 key={id}
                 type="button"
                 onClick={() => setActiveTab(id)}
-                className={`inline-flex items-center gap-2 whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition ${
+                className={`whitespace-nowrap border-b-2 py-2.5 text-sm font-medium transition-colors ${
                   active
-                    ? 'border-emerald-400 text-emerald-300'
-                    : 'border-transparent text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                    ? 'border-blue-700 text-neutral-950'
+                    : 'border-transparent text-neutral-500 hover:border-neutral-300 hover:text-neutral-900'
                 }`}
               >
-                <Icon className="h-4 w-4" aria-hidden="true" />
                 {t(`nav.${id}`)}
               </button>
             );
@@ -143,20 +126,20 @@ export function App() {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-7xl space-y-6 px-4 py-7 sm:px-6">
         {!isChecking && !isOnline && (
           <div
             role="alert"
-            className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200"
+            className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950"
           >
             <div>
-              <p className="font-semibold text-amber-100">{t('status.offlineTitle')}</p>
-              <p className="mt-0.5 text-amber-200/80">{t('status.offlineHint')}</p>
+              <p className="font-semibold">{t('status.offlineTitle')}</p>
+              <p className="mt-0.5 text-xs text-amber-800">{t('status.offlineHint')}</p>
             </div>
             <button
               type="button"
               onClick={() => void healthQuery.refetch()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-amber-400/20 px-3 py-1.5 text-xs font-medium text-amber-100 ring-1 ring-amber-400/40 hover:bg-amber-400/30"
+              className="inline-flex items-center gap-1.5 rounded border border-amber-300 bg-white px-3 py-1.5 text-xs font-medium text-amber-950 hover:bg-amber-100"
             >
               <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
               {t('status.retry')}
@@ -164,20 +147,25 @@ export function App() {
           </div>
         )}
 
-        <div>
-          <h2 className="text-xl font-semibold text-white">{currentSection.title}</h2>
-          <p className="mt-1 max-w-3xl text-sm text-slate-400">{currentSection.desc}</p>
+        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-neutral-200 pb-4">
+          <div>
+            <h2 className="text-xl font-semibold tracking-tight text-neutral-950">
+              {currentSection.title}
+            </h2>
+            <p className="mt-1 max-w-3xl text-sm text-neutral-600">{currentSection.desc}</p>
+          </div>
+          <p className="font-mono text-[11px] text-neutral-500">{t('app.glossaryHint')}</p>
         </div>
 
         {activeTab === 'playground' && <PlaygroundView onFunnelUpdated={setLiveFunnel} />}
         {activeTab === 'embeddings' && <EmbeddingsView liveFunnel={liveFunnel} />}
         {activeTab === 'logq' && <LogQLabView />}
         {activeTab === 'lessons' && (
-          <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-            <span className="rounded-full bg-slate-800 px-3 py-1 text-xs font-medium text-emerald-300 ring-1 ring-slate-700">
+          <section className="rounded-md border border-neutral-200 bg-white p-6">
+            <span className="inline-block rounded border border-neutral-200 bg-neutral-100 px-2.5 py-0.5 font-mono text-[11px] font-medium text-neutral-700">
               {t('status.comingSoonBadge')}
             </span>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-neutral-600">
               {t('sections.lessonsDesc')}
             </p>
           </section>

@@ -53,6 +53,6 @@ describe('LogQLabView', () => {
     expect(screen.getByText('LogQ Correction OFF (Naive In-Batch)')).toBeInTheDocument();
     expect(screen.getByText('+12.93 pp')).toBeInTheDocument();
     expect(screen.getByText('Bag of Organic Bananas')).toBeInTheDocument();
-    expect(screen.getByText('58.6% of queries')).toBeInTheDocument();
+    expect(screen.getByText('58.6%')).toBeInTheDocument();
   });
 });

@@ -19,18 +19,14 @@ describe('App shell', () => {
     renderWithProviders(<App />);
 
     expect(await screen.findByText('API Online')).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { name: 'Interactive Funnel X-Ray & Playground' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Serving Funnel X-Ray' })).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'LogQ A/B Lab' }));
-    expect(
-      screen.getByRole('heading', { name: 'LogQ Popularity Bias A/B Lab' }),
-    ).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'LogQ A/B' }));
+    expect(screen.getByRole('heading', { name: 'LogQ Popularity Bias A/B' })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'PT-BR' }));
     expect(
-      screen.getByRole('heading', { name: 'Lab A/B de Viés de Popularidade (LogQ)' }),
+      screen.getByRole('heading', { name: 'Comparativo A/B de Viés de Popularidade (LogQ)' }),
     ).toBeInTheDocument();
   });
 

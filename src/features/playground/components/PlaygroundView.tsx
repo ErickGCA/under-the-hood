@@ -12,8 +12,9 @@ import {
   useUsersQuery,
 } from '../hooks/usePlaygroundQueries';
 import { FunnelPipelineBar } from './FunnelPipelineBar';
+import { ItemAttributionPanel } from './ItemAttributionPanel';
 import { PlaygroundControls } from './PlaygroundControls';
-import { RecommendationCard } from './RecommendationCard';
+import { RankingTable } from './RankingTable';
 
 export interface PlaygroundViewProps {
   onFunnelUpdated?: (funnel: FunnelInspectResponse | undefined) => void;
@@ -23,6 +24,7 @@ export function PlaygroundView({ onFunnelUpdated }: PlaygroundViewProps) {
   const { t } = useTranslation();
   const usersQuery = useUsersQuery();
   const [toast, setToast] = useState<string | null>(null);
+  const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
 
   const [params, setParams] = useState<RecommendRequest>({
     user_id: '',
@@ -33,7 +35,6 @@ export function PlaygroundView({ onFunnelUpdated }: PlaygroundViewProps) {
     max_per_category: null,
   });
 
-  // Select the first user automatically once the user list loads.
   const firstUserId = usersQuery.data?.[0]?.user_id ?? '';
   const effectiveUserId = params.user_id || firstUserId;
   const activeParams: RecommendRequest | null = effectiveUserId
@@ -47,6 +48,12 @@ export function PlaygroundView({ onFunnelUpdated }: PlaygroundViewProps) {
   useEffect(() => {
     onFunnelUpdated?.(funnelQuery.data);
   }, [funnelQuery.data, onFunnelUpdated]);
+
+  const rankedItems = funnelQuery.data?.stage2_ranked ?? [];
+  const selectedItem =
+    rankedItems.find((i) => i.restaurant.restaurant_id === selectedItemId) ??
+    rankedItems[0] ??
+    null;
 
   const handleEvictCache = () => {
     if (!effectiveUserId) return;
@@ -87,7 +94,7 @@ export function PlaygroundView({ onFunnelUpdated }: PlaygroundViewProps) {
 
   if (usersQuery.isLoading) {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-8 text-center text-sm text-slate-400">
+      <div className="rounded-md border border-neutral-200 bg-white p-8 text-center text-sm text-neutral-500">
         {t('status.loading')}
       </div>
     );
@@ -95,14 +102,14 @@ export function PlaygroundView({ onFunnelUpdated }: PlaygroundViewProps) {
 
   if (usersQuery.isError) {
     return (
-      <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-6 text-sm text-rose-200">
+      <div className="rounded-md border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800">
         {t('status.errorGeneric')}
       </div>
     );
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <PlaygroundControls
         users={usersQuery.data ?? []}
         params={{ ...params, user_id: effectiveUserId }}
@@ -114,20 +121,20 @@ export function PlaygroundView({ onFunnelUpdated }: PlaygroundViewProps) {
       {toast && (
         <div
           role="status"
-          className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-medium text-emerald-200"
+          className="rounded-md border border-blue-200 bg-blue-50 px-4 py-2.5 font-mono text-xs text-blue-950"
         >
           {toast}
         </div>
       )}
 
       {funnelQuery.isLoading && (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-8 text-center text-sm text-slate-400">
+        <div className="rounded-md border border-neutral-200 bg-white p-8 text-center text-sm text-neutral-500">
           {t('status.loading')}
         </div>
       )}
 
       {funnelQuery.isError && (
-        <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-6 text-sm text-rose-200">
+        <div className="rounded-md border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800">
           {t('status.errorGeneric')}
         </div>
       )}
@@ -138,26 +145,32 @@ export function PlaygroundView({ onFunnelUpdated }: PlaygroundViewProps) {
 
           <section className="space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-white">{t('playground.resultsTitle')}</h3>
-              <span className="text-xs text-slate-400">
-                {t('playground.finalTopKCount', { count: funnelQuery.data.stage2_ranked.length })}
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-600">
+                {t('playground.resultsTitle')}
+              </h3>
+              <span className="font-mono text-xs text-neutral-500">
+                {t('playground.finalTopKCount', { count: rankedItems.length })}
               </span>
             </div>
 
-            {funnelQuery.data.stage2_ranked.length === 0 ? (
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-8 text-center text-sm text-slate-400">
+            {rankedItems.length === 0 ? (
+              <div className="rounded-md border border-neutral-200 bg-white p-8 text-center text-sm text-neutral-500">
                 {t('playground.emptyResults')}
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {funnelQuery.data.stage2_ranked.map((item) => (
-                  <RecommendationCard
-                    key={item.restaurant.restaurant_id}
-                    item={item}
+              <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+                <div className="lg:col-span-8">
+                  <RankingTable
+                    items={rankedItems}
+                    selectedId={selectedItem?.restaurant.restaurant_id ?? null}
+                    onSelect={(item) => setSelectedItemId(item.restaurant.restaurant_id)}
                     onSimulateOrder={handleSimulateOrder}
                     isOrdering={createOrderMutation.isPending}
                   />
-                ))}
+                </div>
+                <div className="lg:sticky lg:top-28 lg:col-span-4">
+                  <ItemAttributionPanel item={selectedItem} />
+                </div>
               </div>
             )}
           </section>

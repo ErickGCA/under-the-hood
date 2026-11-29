@@ -49,14 +49,14 @@ export function EmbeddingScatterSvg({
   );
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 p-3">
+    <div className="overflow-hidden rounded-md border border-neutral-200 bg-white p-3">
       <svg
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         className="h-auto w-full select-none"
         role="img"
         aria-label={t('sections.embeddingsTitle')}
       >
-        {/* Subtle grid */}
+        {/* Crisp editorial grid */}
         {[0.25, 0.5, 0.75].map((ratio) => (
           <g key={ratio}>
             <line
@@ -64,16 +64,16 @@ export function EmbeddingScatterSvg({
               y1={PADDING}
               x2={PADDING + ratio * (WIDTH - PADDING * 2)}
               y2={HEIGHT - PADDING}
-              stroke="#1e293b"
-              strokeDasharray="4 4"
+              stroke="#e5e5e5"
+              strokeDasharray="3 3"
             />
             <line
               x1={PADDING}
               y1={PADDING + ratio * (HEIGHT - PADDING * 2)}
               x2={WIDTH - PADDING}
               y2={PADDING + ratio * (HEIGHT - PADDING * 2)}
-              stroke="#1e293b"
-              strokeDasharray="4 4"
+              stroke="#e5e5e5"
+              strokeDasharray="3 3"
             />
           </g>
         ))}
@@ -89,7 +89,7 @@ export function EmbeddingScatterSvg({
                 y1={projectedUser.py}
                 x2={p.px}
                 y2={p.py}
-                stroke="#34d399"
+                stroke="#1d4ed8"
                 strokeOpacity={0.35}
                 strokeWidth={1.25}
                 strokeDasharray="3 3"
@@ -107,23 +107,15 @@ export function EmbeddingScatterSvg({
               className="cursor-pointer"
             >
               {isHighlighted && (
-                <circle
-                  cx={px}
-                  cy={py}
-                  r={8}
-                  fill="none"
-                  stroke="#34d399"
-                  strokeWidth={1.75}
-                  strokeOpacity={0.9}
-                />
+                <circle cx={px} cy={py} r={8} fill="none" stroke="#1d4ed8" strokeWidth={1.75} />
               )}
               <circle
                 cx={px}
                 cy={py}
-                r={isHovered ? 6.5 : isHighlighted ? 5 : 3.5}
+                r={isHovered ? 6.5 : isHighlighted ? 4.8 : 3.4}
                 fill={color}
-                fillOpacity={isHighlighted || isHovered ? 1 : 0.75}
-                stroke={isHovered ? '#ffffff' : 'none'}
+                fillOpacity={isHighlighted || isHovered ? 0.95 : 0.72}
+                stroke={isHovered ? '#171717' : 'none'}
                 strokeWidth={isHovered ? 1.5 : 0}
               />
             </g>
@@ -136,22 +128,22 @@ export function EmbeddingScatterSvg({
             <circle
               cx={projectedUser.px}
               cy={projectedUser.py}
-              r={12}
-              fill="#f43f5e"
-              fillOpacity={0.2}
+              r={11}
+              fill="#be123c"
+              fillOpacity={0.14}
             />
             <circle
               cx={projectedUser.px}
               cy={projectedUser.py}
-              r={6}
-              fill="#f43f5e"
+              r={5.5}
+              fill="#be123c"
               stroke="#ffffff"
               strokeWidth={2}
             />
             <text
-              x={projectedUser.px + 11}
+              x={projectedUser.px + 10}
               y={projectedUser.py + 4}
-              fill="#fda4af"
+              fill="#9f1239"
               fontSize="11"
               fontWeight="700"
             >
