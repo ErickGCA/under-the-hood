@@ -11,14 +11,16 @@ describe('LessonsView', () => {
 
     renderWithProviders(<LessonsView onNavigateTab={onNavigateTab} />);
 
-    // Default track 01
-    expect(screen.getByRole('heading', { name: 'What is an Embedding?' })).toBeInTheDocument();
-    expect(screen.getByText('0 of 12 steps completed')).toBeInTheDocument();
+    // Default track 00 (big picture for newcomers)
+    expect(
+      screen.getByRole('heading', { name: 'What Is a Recommender System?' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('0 of 15 steps completed')).toBeInTheDocument();
 
     // Check first hands-on step
     const checkboxes = screen.getAllByRole('checkbox');
     await user.click(checkboxes[0]!);
-    expect(screen.getByText('1 of 12 steps completed')).toBeInTheDocument();
+    expect(screen.getByText('1 of 15 steps completed')).toBeInTheDocument();
 
     // Switch to Track 03 (LogQ)
     await user.click(screen.getByRole('button', { name: /Popularity Bias & LogQ Correction/i }));

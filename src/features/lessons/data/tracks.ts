@@ -26,6 +26,46 @@ export interface LessonTrack {
 export const LESSON_TRACKS: Record<Locale, LessonTrack[]> = {
   en: [
     {
+      id: 'what-is-recsys',
+      number: '00',
+      durationMin: 3,
+      targetTab: 'playground',
+      glossaryTerms: ['twoTower', 'stage2Mlp', 'historySource'],
+      title: 'What Is a Recommender System?',
+      objective:
+        'Get the big picture: how one request turns thousands of products into a short, ordered list.',
+      paragraphs: [
+        'A recommender system picks, out of a large catalog, the few items a person is most likely to want right now. Here the catalog is grocery products, and each user is a shopper profile built from past orders.',
+        'It works in two stages. Stage 1 (retrieval) is fast and rough: it narrows thousands of products down to a short list of candidates. Stage 2 (ranking) is slower and careful: it looks at each candidate in detail and decides the final order. Every other lesson zooms into one piece of this pipeline.',
+      ],
+      steps: [
+        {
+          id: 'rs-1',
+          text: 'Open Funnel X-Ray and read the five stages of the latency bar from left to right.',
+        },
+        {
+          id: 'rs-2',
+          text: 'Pick a different user in User Profile and watch the final list change.',
+        },
+        {
+          id: 'rs-3',
+          text: 'Click "Late Night (03:00)" in Quick Experiments and look at the Catalog Filter stage: it counts products removed because their store is closed.',
+        },
+      ],
+      quiz: {
+        question:
+          'Why does the system work in two stages instead of carefully scoring every product?',
+        options: [
+          'Careful scoring is expensive, so a fast first stage builds a short list and the careful second stage orders only that list.',
+          'Because each stage is trained on a different dataset.',
+          'So the second stage can translate the list into the shopper language.',
+        ],
+        correctIndex: 0,
+        explanation:
+          'This retrieval then ranking split is standard across the industry: cheap math over the whole catalog, expensive math over a few candidates.',
+      },
+    },
+    {
       id: 'embeddings',
       number: '01',
       durationMin: 4,
@@ -180,6 +220,46 @@ export const LESSON_TRACKS: Record<Locale, LessonTrack[]> = {
     },
   ],
   'pt-BR': [
+    {
+      id: 'what-is-recsys',
+      number: '00',
+      durationMin: 3,
+      targetTab: 'playground',
+      glossaryTerms: ['twoTower', 'stage2Mlp', 'historySource'],
+      title: 'O que é um Sistema de Recomendação?',
+      objective:
+        'Ver o todo: como um pedido transforma milhares de produtos numa lista curta e ordenada.',
+      paragraphs: [
+        'Um sistema de recomendação escolhe, dentro de um catálogo grande, os poucos itens que uma pessoa mais provavelmente quer agora. Aqui o catálogo são produtos de mercado, e cada usuário é um perfil de cliente montado a partir de pedidos antigos.',
+        'Ele funciona em duas etapas. O Estágio 1 (recuperação) é rápido e grosseiro: reduz milhares de produtos a uma lista curta de candidatos. O Estágio 2 (ranking) é mais lento e cuidadoso: olha cada candidato em detalhe e decide a ordem final. Cada uma das outras trilhas aprofunda uma peça desse caminho.',
+      ],
+      steps: [
+        {
+          id: 'rs-1',
+          text: 'Abra o Raio-X do Funil e leia os cinco estágios da barra de latência, da esquerda para a direita.',
+        },
+        {
+          id: 'rs-2',
+          text: 'Escolha outro usuário em Perfil do Usuário e veja a lista final mudar.',
+        },
+        {
+          id: 'rs-3',
+          text: 'Clique em "Madrugada (03:00)" nos Experimentos Rápidos e olhe o estágio Filtro Catálogo: ele conta os produtos removidos porque a loja está fechada.',
+        },
+      ],
+      quiz: {
+        question:
+          'Por que o sistema trabalha em duas etapas em vez de avaliar com cuidado cada produto?',
+        options: [
+          'Avaliar com cuidado é caro; então uma primeira etapa rápida monta uma lista curta e a segunda, cuidadosa, ordena só essa lista.',
+          'Porque cada etapa é treinada com um dataset diferente.',
+          'Para a segunda etapa traduzir a lista para o idioma do cliente.',
+        ],
+        correctIndex: 0,
+        explanation:
+          'Essa divisão entre recuperação e ranking é padrão na indústria: conta barata sobre o catálogo inteiro, conta cara sobre poucos candidatos.',
+      },
+    },
     {
       id: 'embeddings',
       number: '01',

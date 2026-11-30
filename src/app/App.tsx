@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { recsysClient } from '../api/recsysClient';
 import type { FunnelInspectResponse } from '../api/types';
 import { EmbeddingsView } from '../features/embeddings/components/EmbeddingsView';
+import { IntroView } from '../features/intro/components/IntroView';
 import { LessonsView } from '../features/lessons/components/LessonsView';
 import { LogQLabView } from '../features/logq-lab/components/LogQLabView';
 import { PlaygroundView } from '../features/playground/components/PlaygroundView';
@@ -12,9 +13,12 @@ import { Button } from '../shared/components/Button';
 import { SegmentedControl } from '../shared/components/SegmentedControl';
 import { StatusNotice } from '../shared/components/StatusNotice';
 
-export type LabTab = 'playground' | 'embeddings' | 'logq' | 'lessons';
+export type LabTab = 'intro' | 'playground' | 'embeddings' | 'logq' | 'lessons';
 
-const TAB_IDS: LabTab[] = ['playground', 'embeddings', 'logq', 'lessons'];
+const TAB_IDS: LabTab[] = ['intro', 'playground', 'embeddings', 'logq', 'lessons'];
+
+/** Tabs that only work with the food-recsys backend running. */
+const LIVE_TABS: ReadonlySet<LabTab> = new Set(['playground', 'embeddings', 'logq']);
 
 const LOCALE_OPTIONS: Array<{ value: Locale; label: string }> = [
   { value: 'en', label: 'EN' },
@@ -23,7 +27,7 @@ const LOCALE_OPTIONS: Array<{ value: Locale; label: string }> = [
 
 export function App() {
   const { locale, setLocale, t } = useTranslation();
-  const [activeTab, setActiveTab] = useState<LabTab>('playground');
+  const [activeTab, setActiveTab] = useState<LabTab>('intro');
   const [liveFunnel, setLiveFunnel] = useState<FunnelInspectResponse | undefined>(undefined);
 
   const healthQuery = useQuery({
@@ -35,6 +39,10 @@ export function App() {
   const isChecking = healthQuery.isLoading;
 
   const sectionHeader: Record<LabTab, { title: string; desc: string }> = {
+    intro: {
+      title: t('sections.introTitle'),
+      desc: t('sections.introDesc'),
+    },
     playground: {
       title: t('sections.playgroundTitle'),
       desc: t('sections.playgroundDesc'),
@@ -119,7 +127,7 @@ export function App() {
       </header>
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-7 sm:px-6">
-        {!isChecking && !isOnline && (
+        {!isChecking && !isOnline && LIVE_TABS.has(activeTab) && (
           <StatusNotice
             variant="warning"
             action={
@@ -144,6 +152,7 @@ export function App() {
           <p className="font-mono text-[11px] text-neutral-500">{t('app.glossaryHint')}</p>
         </div>
 
+        {activeTab === 'intro' && <IntroView onNavigateTab={setActiveTab} />}
         {activeTab === 'playground' && <PlaygroundView onFunnelUpdated={setLiveFunnel} />}
         {activeTab === 'embeddings' && <EmbeddingsView liveFunnel={liveFunnel} />}
         {activeTab === 'logq' && <LogQLabView />}

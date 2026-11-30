@@ -18,6 +18,8 @@ export type GlossaryKey =
 export interface GlossaryEntry {
   title: string;
   category: string;
+  /** One sentence in everyday words, read before the technical summary. */
+  plain: string;
   summary: string;
   inPipeline: string;
   tryIt: string;
@@ -28,6 +30,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     twoTower: {
       title: 'Two-Tower Neural Network',
       category: 'Stage 1 · Retrieval',
+      plain:
+        'Two small neural networks: one turns you into a list of numbers, the other does the same for each product. Recommending becomes finding the products whose numbers are closest to yours.',
       summary:
         'A dual-encoder architecture that projects users and items independently into the same vector space.',
       inPipeline:
@@ -38,6 +42,7 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     faiss: {
       title: 'FAISS Vector Search',
       category: 'Stage 1 · Retrieval',
+      plain: 'A library built to find, very fast, the products whose numbers are closest to yours.',
       summary:
         'Facebook AI Similarity Search finds the closest item vectors to a user vector in sub-millisecond time.',
       inPipeline:
@@ -48,6 +53,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     stage2Mlp: {
       title: 'Stage-2 MLP Ranker',
       category: 'Stage 2 · Ranking',
+      plain:
+        'A second, more careful judge. It looks only at the short list and reorders it using details such as price, rating, and delivery time.',
       summary:
         'A compact neural network that re-scores only the shortlisted candidates using richer user × item cross-features.',
       inPipeline:
@@ -58,6 +65,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     mmr: {
       title: 'Maximal Marginal Relevance (MMR)',
       category: 'Stage 2 · Diversity',
+      plain:
+        'A last pass that trades a bit of relevance for variety, so the list is not ten products from the same aisle.',
       summary:
         'Greedy re-ranking that balances item relevance against similarity to already selected items.',
       inPipeline:
@@ -68,6 +77,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     logq: {
       title: 'LogQ Popularity Correction',
       category: 'Training · Bias',
+      plain:
+        'A training fix. Popular products show up so often during training that the model learns to push them away by mistake; LogQ discounts that effect.',
       summary:
         'Google’s sampling-bias correction for in-batch softmax that subtracts log(Q(item)) from logits during training.',
       inPipeline:
@@ -78,6 +89,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     recallAtK: {
       title: 'Recall@K',
       category: 'Evaluation Metric',
+      plain:
+        'Out of the products a shopper really bought next, how many showed up anywhere in the top K suggestions? Higher is better.',
       summary:
         'Fraction of relevant test items that appear anywhere inside the Top-K recommendations.',
       inPipeline:
@@ -88,6 +101,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     ndcgAtK: {
       title: 'NDCG@K',
       category: 'Evaluation Metric',
+      plain:
+        'Like Recall@K, but it also cares about position: the right product at #1 counts much more than at #10.',
       summary:
         'Normalized Discounted Cumulative Gain rewards putting the right item at #1 much more than at #10.',
       inPipeline:
@@ -97,6 +112,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     pca2d: {
       title: 'Shared 2D PCA Projection',
       category: 'Visualization',
+      plain:
+        'A way to flatten the 32 numbers of each product into just 2, so every product becomes a point you can see on screen.',
       summary:
         'Principal Component Analysis compresses 32-dimensional embeddings into 2D coordinates while preserving global variance.',
       inPipeline:
@@ -107,6 +124,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     redisCache: {
       title: 'Redis Feature Store Cache',
       category: 'Online Serving',
+      plain:
+        'A fast memory that keeps a short summary of each shopper, so the app does not recompute it on every request.',
       summary:
         'In-memory cache storing each user’s latest preferred category and average ticket for sub-millisecond lookups.',
       inPipeline:
@@ -117,6 +136,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     crossFeatures: {
       title: '6 Cross-Features',
       category: 'Stage 2 · Features',
+      plain:
+        'Six facts about "this shopper with this product, right now", such as whether the price fits their usual spend.',
       summary:
         'Pairwise signals computed at serving time between the current user context and each candidate item.',
       inPipeline:
@@ -127,6 +148,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     rankDelta: {
       title: 'Stage-1 → Stage-2 Rank Delta',
       category: 'Stage 2 · Movement',
+      plain:
+        'How many places a product moved between the quick first list and the careful final list.',
       summary:
         'Shows how many positions an item climbed (+) or dropped (-) after Stage-2 re-ranking.',
       inPipeline:
@@ -137,6 +160,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     historySource: {
       title: 'Multi-Source: Personal History',
       category: 'Stage 1 · Retrieval',
+      plain:
+        'Besides searching for new products, the system also brings back things you ordered before, because people rebuy groceries.',
       summary:
         'Candidates injected directly from the user’s past orders alongside FAISS vector retrieval.',
       inPipeline:
@@ -147,6 +172,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     catalogCoverage: {
       title: 'Catalog Coverage',
       category: 'Evaluation Metric',
+      plain:
+        'How much of the catalog ever gets recommended to anyone. Low coverage means everyone sees the same few products.',
       summary:
         'Percentage of unique catalog items recommended at least once across all evaluation users.',
       inPipeline:
@@ -159,6 +186,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     twoTower: {
       title: 'Rede Neural Two-Tower',
       category: 'Estágio 1 · Recuperação',
+      plain:
+        'Duas redes neurais pequenas: uma transforma você numa lista de números, a outra faz o mesmo com cada produto. Recomendar vira achar os produtos com números mais parecidos com os seus.',
       summary:
         'Arquitetura de dois encoders independentes que projetam usuários e itens no mesmo espaço vetorial.',
       inPipeline:
@@ -169,6 +198,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     faiss: {
       title: 'Busca Vetorial FAISS',
       category: 'Estágio 1 · Recuperação',
+      plain:
+        'Uma biblioteca feita para achar, muito rápido, os produtos cujos números estão mais perto dos seus.',
       summary:
         'Biblioteca da Meta que encontra os vetores de itens mais próximos do usuário em menos de 1 milissegundo.',
       inPipeline:
@@ -179,6 +210,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     stage2Mlp: {
       title: 'Ranker MLP (Estágio 2)',
       category: 'Estágio 2 · Ranking',
+      plain:
+        'Um segundo juiz, mais cuidadoso. Ele olha só a lista curta e a reordena usando detalhes como preço, nota e tempo de entrega.',
       summary:
         'Rede neural compacta que reordena apenas os candidatos filtrados usando cross-features mais ricas de usuário × item.',
       inPipeline:
@@ -189,6 +222,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     mmr: {
       title: 'Maximal Marginal Relevance (MMR)',
       category: 'Estágio 2 · Diversidade',
+      plain:
+        'Uma última passada que troca um pouco de relevância por variedade, para a lista não ter dez produtos do mesmo corredor.',
       summary:
         'Reordenação gulosa que equilibra relevância do item contra redundância em relação aos itens já escolhidos.',
       inPipeline:
@@ -198,6 +233,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     logq: {
       title: 'Correção LogQ de Popularidade',
       category: 'Treino · Viés',
+      plain:
+        'Um ajuste no treino. Produtos populares aparecem tanto no treino que o modelo aprende, por engano, a afastá-los; o LogQ desconta esse efeito.',
       summary:
         'Correção do Google para softmax in-batch que subtrai log(Q(item)) dos logits durante o treino.',
       inPipeline:
@@ -208,6 +245,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     recallAtK: {
       title: 'Recall@K',
       category: 'Métrica de Avaliação',
+      plain:
+        'Dos produtos que a pessoa realmente comprou depois, quantos apareceram em qualquer posição entre as K sugestões? Quanto maior, melhor.',
       summary:
         'Fração dos itens relevantes do teste que apareceram em qualquer posição dentro do Top-K.',
       inPipeline:
@@ -218,6 +257,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     ndcgAtK: {
       title: 'NDCG@K',
       category: 'Métrica de Avaliação',
+      plain:
+        'Parecido com o Recall@K, mas também olha a posição: acertar no 1º lugar vale muito mais do que no 10º.',
       summary:
         'Normalized Discounted Cumulative Gain recompensa colocar o item certo em #1 muito mais do que em #10.',
       inPipeline: 'Usada junto com Recall@K para medir qualidade da ordenação no topo da lista.',
@@ -226,6 +267,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     pca2d: {
       title: 'Projeção PCA 2D Compartilhada',
       category: 'Visualização',
+      plain:
+        'Um jeito de achatar os 32 números de cada produto em só 2, para cada produto virar um ponto visível na tela.',
       summary:
         'Análise de Componentes Principais comprime embeddings de 32 dimensões em 2D preservando a variância global.',
       inPipeline:
@@ -236,6 +279,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     redisCache: {
       title: 'Cache de Features no Redis',
       category: 'Serving Online',
+      plain:
+        'Uma memória rápida que guarda um resumo de cada cliente, para o app não recalcular tudo a cada pedido.',
       summary:
         'Cache em memória que guarda a categoria preferida e o ticket médio recentes do usuário para leitura sub-ms.',
       inPipeline:
@@ -246,6 +291,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     crossFeatures: {
       title: '6 Cross-Features',
       category: 'Estágio 2 · Features',
+      plain:
+        'Seis fatos sobre "este cliente com este produto, agora", como se o preço cabe no gasto de costume.',
       summary:
         'Sinais calculados no momento da consulta cruzando o contexto atual do usuário com cada item candidato.',
       inPipeline:
@@ -256,6 +303,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     rankDelta: {
       title: 'Delta de Rank (Estágio 1 → 2)',
       category: 'Estágio 2 · Reordenação',
+      plain:
+        'Quantas posições um produto andou entre a primeira lista rápida e a lista final cuidadosa.',
       summary:
         'Mostra quantas posições um item subiu (+) ou caiu (-) após o re-ranking do Estágio 2.',
       inPipeline:
@@ -266,6 +315,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     historySource: {
       title: 'Multi-Source: Histórico Pessoal',
       category: 'Estágio 1 · Recuperação',
+      plain:
+        'Além de buscar produtos novos, o sistema traz de volta o que você já pediu, porque no mercado a recompra é forte.',
       summary:
         'Candidatos injetados direto do histórico de pedidos do usuário em paralelo à busca vetorial FAISS.',
       inPipeline:
@@ -276,6 +327,8 @@ export const GLOSSARY: Record<Locale, Record<GlossaryKey, GlossaryEntry>> = {
     catalogCoverage: {
       title: 'Cobertura de Catálogo',
       category: 'Métrica de Avaliação',
+      plain:
+        'Quanto do catálogo chega a ser recomendado para alguém. Cobertura baixa significa todo mundo vendo os mesmos poucos produtos.',
       summary:
         'Percentual de itens únicos do catálogo recomendados pelo menos uma vez entre todos os usuários avaliados.',
       inPipeline:
