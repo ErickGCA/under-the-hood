@@ -10,6 +10,8 @@ describe('App shell', () => {
     vi.restoreAllMocks();
     vi.spyOn(recsysClient, 'getUsers').mockResolvedValue([]);
     vi.spyOn(recsysClient, 'getLogQComparison').mockRejectedValue(new Error('Not loaded'));
+    vi.spyOn(recsysClient, 'getEmbeddings').mockResolvedValue([]);
+    vi.spyOn(recsysClient, 'getTrainingEpochs').mockRejectedValue(new Error('Not loaded'));
   });
 
   it('shows API Online status, switches tabs, and toggles language between EN and PT-BR', async () => {
@@ -47,6 +49,50 @@ describe('App shell', () => {
     await user.click(screen.getByRole('button', { name: 'Funnel X-Ray' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('FastAPI backend is unreachable');
+  });
+
+  it('keeps the lesson steps on screen in the live tab and returns to the same lesson', async () => {
+    vi.spyOn(recsysClient, 'getHealth').mockResolvedValue({ status: 'ok' });
+    const user = userEvent.setup();
+
+    renderWithProviders(<App />);
+
+    await user.click(screen.getByRole('button', { name: 'Learning Tracks' }));
+    await user.click(screen.getByRole('button', { name: /Popularity Bias & LogQ Correction/i }));
+    await user.click(screen.getByRole('button', { name: /Open in LogQ A\/B/i }));
+
+    expect(screen.getByRole('heading', { name: 'LogQ Popularity Bias A/B' })).toBeInTheDocument();
+    const guide = screen.getByRole('complementary', { name: 'Guided lesson steps' });
+    expect(guide).toHaveTextContent('Guided lesson 03');
+
+    await user.click(screen.getByRole('button', { name: 'Back to the lesson' }));
+
+    expect(
+      screen.getByRole('heading', { name: 'Popularity Bias & LogQ Correction' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('complementary', { name: 'Guided lesson steps' }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('hides the guided panel for good once it is closed', async () => {
+    vi.spyOn(recsysClient, 'getHealth').mockResolvedValue({ status: 'ok' });
+    const user = userEvent.setup();
+
+    renderWithProviders(<App />);
+
+    await user.click(screen.getByRole('button', { name: 'Learning Tracks' }));
+    await user.click(screen.getByRole('button', { name: /Open in Funnel X-Ray/i }));
+    await user.click(screen.getByRole('button', { name: 'Close guide' }));
+
+    expect(
+      screen.queryByRole('complementary', { name: 'Guided lesson steps' }),
+    ).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Embedding Space' }));
+    expect(
+      screen.queryByRole('complementary', { name: 'Guided lesson steps' }),
+    ).not.toBeInTheDocument();
   });
 
   it('opens Lesson 00 from the Start Here page', async () => {
