@@ -203,6 +203,9 @@ export const ptBR: Translations = {
     topKMarker: 'Top-K Recomendados',
     pointsShown: '{{count}} itens · PCA 2D compartilhado',
     hoverPrompt: 'Passe o mouse em qualquer ponto para inspecionar metadados e coordenadas PCA.',
+    trainLossNotApplicable: 'N/A',
+    epochZeroNote:
+      'A Época 0 é o modelo antes de qualquer treino: cada produto está num ponto aleatório, então o Recall@K fica perto do que escolhas ao acaso acertariam. Ainda não há perda porque nenhum passo de treino rodou.',
     noEpochs: 'Nenhum snapshot de épocas encontrado. Rode o pipeline de treino primeiro.',
     cuisineLegend: 'Principais Categorias',
   },
@@ -216,6 +219,9 @@ export const ptBR: Translations = {
     deltaBadge: 'Delta LogQ',
     topItemsTitle: 'Itens Mais Frequentemente Recomendados',
     shareLabel: '{{pct}}%',
+    popularityNoteTitle: 'Peraí, a correção recomenda mais produtos populares?',
+    popularityNoteBody:
+      'Sim, e é o esperado. Sem o LogQ, os produtos populares aparecem tantas vezes como "resposta errada" no treino que o modelo aprende a afastá-los: ele espalha as escolhas por mais do catálogo, mas erra o que as pessoas compram de fato. O LogQ tira essa penalidade injusta, então os populares recuperam a nota justa, o Recall@{{k}} sobe e a cobertura cai um pouco. O "viés de popularidade" corrigido é um viés do treino, não da lista final.',
     insightTitle: 'Por que a Correção LogQ Importa',
     insightBody:
       'O softmax in-batch amostra itens populares com frequência como negativos, distorcendo os gradientes. Subtrair log(Q(item)) corrige esse viés de amostragem para o Two-Tower recuperar itens relevantes em todo o catálogo.',
