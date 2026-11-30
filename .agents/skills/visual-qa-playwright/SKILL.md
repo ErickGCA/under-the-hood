@@ -3,7 +3,7 @@ name: visual-qa-playwright
 description: Run automated visual and functional QA against the live Under the Hood frontend and backend using Playwright.
 ---
 
-# Visual & Functional QA with Playwright (`food-recsys-lab`)
+# Visual & Functional QA with Playwright (`under-the-hood`)
 
 Use this skill after major UI changes or backend API updates to verify the running application end-to-end in a real Chromium browser.
 

@@ -3,7 +3,7 @@ name: docs-sync
 description: Synchronize README.md, docs/roadmap.md, docs/architecture.md, and docs/track-contract.md after hub or track changes.
 ---
 
-# Documentation Sync Workflow (`food-recsys-lab`)
+# Documentation Sync Workflow (`under-the-hood`)
 
 Run this skill whenever routes, tracks, UI primitives, or backend contract fields change.
 

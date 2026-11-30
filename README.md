@@ -1,4 +1,4 @@
-# Under the Hood (`food-recsys-lab`)
+# Under the Hood (`under-the-hood`)
 
 **Under the Hood** is an open-source, interactive learning lab built to let software and ML engineers inspect how real production systems behave from the inside. Instead of static diagrams, each track pairs a live backend with interactive visualizations, inline glossary explanations, and hands-on guided lessons.
 

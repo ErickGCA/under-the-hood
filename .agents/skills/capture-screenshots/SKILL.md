@@ -3,7 +3,7 @@ name: capture-screenshots
 description: Capture clean, reproducible high-resolution screenshots of Under the Hood views using Playwright for READMEs and documentation.
 ---
 
-# Screenshot Capture Workflow (`food-recsys-lab`)
+# Screenshot Capture Workflow (`under-the-hood`)
 
 Use this skill to generate crisp, consistent screenshots for `README.md` and track documentation without manual cropping.
 

@@ -9,7 +9,7 @@ src/
 ├── app/          # Composition root: providers (QueryClient, I18n), layout shell, navigation
 ├── api/          # HTTP client & TypeScript DTOs mirroring FastAPI schemas
 ├── i18n/         # Bilingual translation dictionaries (en, pt-BR) and typed useTranslation hook
-├── features/     # Self-contained vertical slices (playground, embeddings, logq-lab, lessons)
+├── features/     # Self-contained vertical slices (intro, playground, embeddings, logq-lab, lessons)
 │   └── <name>/
 │       ├── components/   # Presentational and container components for this feature
 │       ├── hooks/        # TanStack Query hooks and local feature state

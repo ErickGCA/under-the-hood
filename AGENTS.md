@@ -1,4 +1,4 @@
-# Food RecSys Lab: Frontend Agent Engineering Harness
+# Under the Hood: Frontend Agent Engineering Harness
 
 ## Definition of Done
 
@@ -11,7 +11,7 @@ A task is **NOT complete** until every applicable item holds:
 
 ---
 
-This repository is the interactive **Visual Learning Lab & RecSys Playground** for the [`food-recsys`](https://github.com/ErickGCA/food-recsys) Two-Tower + FAISS + Stage-2 Ranker backend.
+This repository is the **Under the Hood** hub frontend. Its first track is the interactive **Recommendation Systems** lab for the [`food-recsys`](https://github.com/ErickGCA/food-recsys) Two-Tower + FAISS + Stage-2 Ranker backend.
 
 All code, docstrings, comments, tests, commit messages, and documentation MUST be written in **English**. The **only** non-English content allowed in the repository is the Brazilian Portuguese UI translation dictionary (`src/i18n/pt-BR.ts`) and localized Brazilian Portuguese entries in `src/i18n/glossary.ts` and `src/features/lessons/data/tracks.ts`.
 
