@@ -38,6 +38,16 @@ describe('LessonsView', () => {
 
     // Click "Open in LogQ A/B"
     await user.click(screen.getByRole('button', { name: /Open in LogQ A\/B/i }));
-    expect(onNavigateTab).toHaveBeenCalledWith('logq');
+    expect(onNavigateTab).toHaveBeenCalledWith('logq', 'popularity-logq');
+  });
+
+  it('opens on the requested lesson when coming back from the guided panel', () => {
+    renderWithProviders(
+      <LessonsView onNavigateTab={vi.fn()} initialLessonId="ranking-diversity" />,
+    );
+
+    expect(
+      screen.getByRole('heading', { name: 'Retrieval vs. Ranking, Multi-Source & MMR' }),
+    ).toBeInTheDocument();
   });
 });

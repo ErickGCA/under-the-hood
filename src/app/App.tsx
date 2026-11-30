@@ -5,6 +5,7 @@ import { recsysClient } from '../api/recsysClient';
 import type { FunnelInspectResponse } from '../api/types';
 import { EmbeddingsView } from '../features/embeddings/components/EmbeddingsView';
 import { IntroView } from '../features/intro/components/IntroView';
+import { LessonGuide } from '../features/lessons/components/LessonGuide';
 import { LessonsView } from '../features/lessons/components/LessonsView';
 import { LogQLabView } from '../features/logq-lab/components/LogQLabView';
 import { PlaygroundView } from '../features/playground/components/PlaygroundView';
@@ -29,6 +30,15 @@ export function App() {
   const { locale, setLocale, t } = useTranslation();
   const [activeTab, setActiveTab] = useState<LabTab>('intro');
   const [liveFunnel, setLiveFunnel] = useState<FunnelInspectResponse | undefined>(undefined);
+  /** Lesson whose steps float over the live tabs after "Open in ..." is clicked. */
+  const [guidedLessonId, setGuidedLessonId] = useState<string | null>(null);
+
+  const openLessonInLab = (tab: LabTab, lessonId: string) => {
+    setGuidedLessonId(lessonId);
+    setActiveTab(tab);
+  };
+
+  const showGuide = guidedLessonId !== null && LIVE_TABS.has(activeTab);
 
   const healthQuery = useQuery({
     queryKey: ['health'],
@@ -126,7 +136,7 @@ export function App() {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-6 px-4 py-7 sm:px-6">
+      <main className={`mx-auto max-w-7xl space-y-6 px-4 py-7 sm:px-6 ${showGuide ? 'pb-96' : ''}`}>
         {!isChecking && !isOnline && LIVE_TABS.has(activeTab) && (
           <StatusNotice
             variant="warning"
@@ -156,8 +166,22 @@ export function App() {
         {activeTab === 'playground' && <PlaygroundView onFunnelUpdated={setLiveFunnel} />}
         {activeTab === 'embeddings' && <EmbeddingsView liveFunnel={liveFunnel} />}
         {activeTab === 'logq' && <LogQLabView />}
-        {activeTab === 'lessons' && <LessonsView onNavigateTab={setActiveTab} />}
+        {activeTab === 'lessons' && (
+          <LessonsView
+            onNavigateTab={openLessonInLab}
+            initialLessonId={guidedLessonId ?? undefined}
+          />
+        )}
       </main>
+
+      {showGuide && guidedLessonId !== null && (
+        <LessonGuide
+          key={guidedLessonId}
+          lessonId={guidedLessonId}
+          onBackToLesson={() => setActiveTab('lessons')}
+          onClose={() => setGuidedLessonId(null)}
+        />
+      )}
     </div>
   );
 }

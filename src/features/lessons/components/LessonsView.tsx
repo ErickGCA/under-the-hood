@@ -7,15 +7,21 @@ import { Panel } from '../../../shared/components/Panel';
 import { ProgressBar } from '../../../shared/components/ProgressBar';
 import { LESSON_TRACKS, type TargetLabTab } from '../data/tracks';
 import { useLessonProgress } from '../hooks/useLessonProgress';
+import { LessonStepChecklist } from './LessonStepChecklist';
 
 export interface LessonsViewProps {
-  onNavigateTab: (tab: TargetLabTab) => void;
+  /** Opens the lesson's live tab; the lesson id lets the app show the guided step panel. */
+  onNavigateTab: (tab: TargetLabTab, lessonId: string) => void;
+  /** Lesson to select on mount (e.g. when returning from the guided panel). */
+  initialLessonId?: string;
 }
 
-export function LessonsView({ onNavigateTab }: LessonsViewProps) {
+export function LessonsView({ onNavigateTab, initialLessonId }: LessonsViewProps) {
   const { locale, t } = useTranslation();
   const tracks = LESSON_TRACKS[locale];
-  const [selectedId, setSelectedId] = useState<string>(tracks[0]?.id ?? 'embeddings');
+  const [selectedId, setSelectedId] = useState<string>(
+    initialLessonId ?? tracks[0]?.id ?? 'what-is-recsys',
+  );
 
   const { completedSteps, quizAnswers, toggleStep, answerQuiz, resetProgress } =
     useLessonProgress();
@@ -113,7 +119,7 @@ export function LessonsView({ onNavigateTab }: LessonsViewProps) {
             <Button
               variant="primary"
               size="md"
-              onClick={() => onNavigateTab(activeTrack.targetTab)}
+              onClick={() => onNavigateTab(activeTrack.targetTab, activeTrack.id)}
             >
               {t('lessons.openInLab', { tab: t(`nav.${activeTrack.targetTab}`) })}
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -144,30 +150,11 @@ export function LessonsView({ onNavigateTab }: LessonsViewProps) {
         </Panel>
 
         <Panel title={t('lessons.handsOnTitle')}>
-          <ul className="space-y-2.5">
-            {activeTrack.steps.map((step) => {
-              const checked = completedSteps.includes(step.id);
-              return (
-                <li key={step.id}>
-                  <label className="flex cursor-pointer items-start gap-3 rounded border border-neutral-200 bg-neutral-50/60 px-3.5 py-2.5 transition-colors hover:bg-neutral-50">
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() => toggleStep(step.id)}
-                      className="mt-0.5 h-4 w-4 accent-blue-700"
-                    />
-                    <span
-                      className={`text-sm leading-relaxed ${
-                        checked ? 'text-neutral-400 line-through' : 'text-neutral-800'
-                      }`}
-                    >
-                      {step.text}
-                    </span>
-                  </label>
-                </li>
-              );
-            })}
-          </ul>
+          <LessonStepChecklist
+            steps={activeTrack.steps}
+            completedSteps={completedSteps}
+            onToggleStep={toggleStep}
+          />
         </Panel>
 
         <Panel title={t('lessons.quizTitle')}>
