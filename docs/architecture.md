@@ -1,8 +1,8 @@
-# Food RecSys Lab: Frontend Architecture
+# Under the Hood: Frontend Architecture
 
 ## Overview
 
-`food-recsys-lab` is the TypeScript + React single-page hub for **Under the Hood**, starting with the interactive **Recommendation Systems** track backed by [`ErickGCA/food-recsys`](https://github.com/ErickGCA/food-recsys).
+`under-the-hood` is the TypeScript + React single-page hub for **Under the Hood**, starting with the interactive **Recommendation Systems** track backed by [`ErickGCA/food-recsys`](https://github.com/ErickGCA/food-recsys).
 
 ## Hub and Tracks
 
@@ -14,13 +14,13 @@ See [ADR 001: One Hub Frontend, One Backend Repository per Track](adr/001-hub-an
 
 For backend engineers coming from Clean / Hexagonal Architecture (e.g., Java/Spring), the mapping is straightforward:
 
-| Backend (Clean / Spring)               | Frontend (`food-recsys-lab`) | Responsibility                                                                                                                                |
-| :------------------------------------- | :--------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@SpringBootApplication` / DI Config   | `src/app/`                   | Composition root (`QueryClientProvider`, `I18nProvider`, `AppShell`)                                                                          |
-| HTTP Clients / Feign / DTOs            | `src/api/`                   | Typed DTOs (`types.ts`) and `recsysClient.ts` fetch adapter                                                                                   |
-| `messages.properties` / LocaleResolver | `src/i18n/`                  | Typed bilingual dictionaries (`en.ts`, `pt-BR.ts`, `glossary.ts`) + `useTranslation()`                                                        |
-| Bounded Contexts / Modules             | `src/features/*`             | Vertical slices: `playground`, `embeddings`, `logq-lab`, `lessons`                                                                            |
-| Shared Kernel / Common Utils           | `src/shared/`                | Reusable UI primitives (`Panel`, `Button`, `StatusNotice`, `SegmentedControl`, `ProgressBar`, `GlossaryTerm`), color palettes, and formatters |
+| Backend (Clean / Spring)               | Frontend (`under-the-hood`) | Responsibility                                                                                                                                |
+| :------------------------------------- | :-------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@SpringBootApplication` / DI Config   | `src/app/`                  | Composition root (`QueryClientProvider`, `I18nProvider`, `AppShell`)                                                                          |
+| HTTP Clients / Feign / DTOs            | `src/api/`                  | Typed DTOs (`types.ts`) and `recsysClient.ts` fetch adapter                                                                                   |
+| `messages.properties` / LocaleResolver | `src/i18n/`                 | Typed bilingual dictionaries (`en.ts`, `pt-BR.ts`, `glossary.ts`) + `useTranslation()`                                                        |
+| Bounded Contexts / Modules             | `src/features/*`            | Vertical slices: `intro`, `playground`, `embeddings`, `logq-lab`, `lessons`                                                                   |
+| Shared Kernel / Common Utils           | `src/shared/`               | Reusable UI primitives (`Panel`, `Button`, `StatusNotice`, `SegmentedControl`, `ProgressBar`, `GlossaryTerm`), color palettes, and formatters |
 
 ## Data Flow
 

@@ -3,7 +3,7 @@ name: cold-review
 description: Run an independent cold code review of a frontend branch diff using a read-only subagent with no prior implementation context.
 ---
 
-# Cold Review Workflow (`food-recsys-lab`)
+# Cold Review Workflow (`under-the-hood`)
 
 Use this skill before merging or pushing UI features or refactors to catch architectural, i18n, accessibility, or testing gaps.
 

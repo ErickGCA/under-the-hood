@@ -1,4 +1,4 @@
-# Contributing to Under the Hood (`food-recsys-lab`)
+# Contributing to Under the Hood (`under-the-hood`)
 
 Thank you for your interest in contributing to **Under the Hood**, the open-source interactive learning lab hub.
 

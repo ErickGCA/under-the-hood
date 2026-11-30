@@ -1,18 +1,20 @@
 export const en = {
   app: {
-    title: 'Food RecSys Lab',
-    subtitle: 'Interactive inspector for Two-Tower retrieval, FAISS search, and Stage-2 ranking',
+    title: 'Under the Hood',
+    subtitle: 'Recommendation Systems: how a delivery app decides what to show you',
     backendOnline: 'API Online',
     backendOffline: 'API Offline',
     backendChecking: 'Checking API...',
     languageLabel: 'Language',
-    glossaryHint: 'Hover underlined terms for intuition & experiment cues',
+    glossaryHint: 'Click or hover underlined terms for a plain-language explanation',
   },
   glossary: {
+    technical: 'Technical detail',
     inPipeline: 'In this pipeline',
     tryIt: 'Try it',
   },
   nav: {
+    intro: 'Start Here',
     playground: 'Funnel X-Ray',
     embeddings: 'Embedding Space',
     logq: 'LogQ A/B',
@@ -28,6 +30,9 @@ export const en = {
     errorGeneric: 'Failed to load data from backend.',
   },
   sections: {
+    introTitle: 'How Does an App Decide What to Show You?',
+    introDesc:
+      'A short tour in plain words. No machine learning background needed: every technical term on the other tabs is explained when you click it.',
     playgroundTitle: 'Serving Funnel X-Ray',
     playgroundDesc:
       'Trace a single recommendation request across Redis feature lookup, Two-Tower + FAISS retrieval, catalog filtering, and Stage-2 MLP + MMR re-ranking.',
@@ -39,7 +44,52 @@ export const en = {
       'Compare Two-Tower retrieval trained with and without Google LogQ sampling bias correction across Recall@K, NDCG@K, catalog coverage, and head concentration.',
     lessonsTitle: 'Guided Learning Tracks',
     lessonsDesc:
-      'Four hands-on tracks connecting RecSys theory directly to the live Two-Tower, FAISS, Stage-2 Ranker, and LogQ panels.',
+      'Five hands-on lessons, from the big picture to the live Two-Tower, FAISS, Stage-2 Ranker, and LogQ panels.',
+  },
+  intro: {
+    leadQuestion:
+      'You open a grocery delivery app at 8 pm. Out of thousands of products, it shows you ten. How did it pick them?',
+    leadBody:
+      'This lab answers that question by opening up a working recommendation system, the same kind of machinery large delivery apps run. The model behind every screen was trained on real grocery orders from the public Instacart dataset.',
+    pathTitle: 'The path of one recommendation',
+    pathIntro:
+      'Every time the app builds your list, the same five steps run in order. The Funnel X-Ray tab shows them live, with real timings.',
+    techLabel: 'Technical name: {{name}}',
+    step1Title: 'Remember who you are',
+    step1Body:
+      'The app looks up a short summary of you: your favorite category and how much you usually spend.',
+    step1Tech: 'Feature Lookup (Redis)',
+    step2Title: 'Turn you into a list of numbers',
+    step2Body:
+      'A small neural network turns that summary, plus the hour and the day, into 32 numbers. Think of them as the position of your taste on a map.',
+    step2Tech: 'User Tower',
+    step3Title: 'Find the products closest to you on that map',
+    step3Body:
+      'Every product already has its own position on the same map. The system grabs a short list of the products nearest to yours.',
+    step3Tech: 'FAISS Search',
+    step4Title: 'Drop what you cannot order right now',
+    step4Body: 'Products from stores that are closed at this hour leave the list.',
+    step4Tech: 'Catalog Filter',
+    step5Title: 'Look closer, reorder, and mix it up',
+    step5Body:
+      'A second network checks each candidate in detail (price, rating, delivery time, weekend) and reorders the list. A last pass keeps it from showing ten products from the same aisle.',
+    step5Tech: 'Stage-2 MLP + MMR',
+    ideasTitle: 'Two ideas that make the rest click',
+    idea1Title: 'Similar taste, nearby points',
+    idea1Body:
+      'During training the model reads many past orders and moves products bought by the same people closer together on the map. That learned position is what the other tabs call an embedding.',
+    idea2Title: 'Fast first, careful second',
+    idea2Body:
+      'Scoring every product carefully on every request would be too slow. So the system first grabs a short list quickly (retrieval), then spends its time ordering only that list (ranking).',
+    nextTitle: 'Where to go next',
+    nextLessonsBody:
+      'Recommended: the guided lessons walk through each screen step by step, with a quick check at the end.',
+    startLessons: 'Start Lesson 00',
+    nextLabBody:
+      'Prefer to explore? Open the live request and change the user, the hour, and the day.',
+    openLab: 'Open the Funnel X-Ray',
+    backendNote:
+      'The live tabs (Funnel X-Ray, Embedding Space, LogQ A/B) need the food-recsys backend running on your machine. This page and the lesson texts work without it.',
   },
   lessons: {
     progressTitle: 'Track Progress',
@@ -47,7 +97,7 @@ export const en = {
     minutesLabel: '{{min}} min',
     completedBadge: 'Done',
     conceptTitle: 'Core Intuition',
-    relatedTerms: 'Key Terms (hover to inspect)',
+    relatedTerms: 'Key Terms (click or hover to read)',
     handsOnTitle: 'Hands-On Steps',
     openInLab: 'Open in {{tab}}',
     quizTitle: 'Quick Check',

@@ -2,19 +2,21 @@ import type { Translations } from './en';
 
 export const ptBR: Translations = {
   app: {
-    title: 'Food RecSys Lab',
-    subtitle: 'Inspetor interativo de recuperação Two-Tower, busca FAISS e ranking Estágio 2',
+    title: 'Under the Hood',
+    subtitle: 'Sistemas de Recomendação: como um app de delivery decide o que mostrar para você',
     backendOnline: 'API Online',
     backendOffline: 'API Offline',
     backendChecking: 'Verificando API...',
     languageLabel: 'Idioma',
-    glossaryHint: 'Passe o mouse nos termos sublinhados para ver explicações e experimentos',
+    glossaryHint: 'Clique ou passe o mouse nos termos sublinhados para ler uma explicação simples',
   },
   glossary: {
+    technical: 'Detalhe técnico',
     inPipeline: 'Neste pipeline',
     tryIt: 'Experimente',
   },
   nav: {
+    intro: 'Comece Aqui',
     playground: 'Raio-X do Funil',
     embeddings: 'Espaço Vetorial',
     logq: 'Lab A/B LogQ',
@@ -30,6 +32,9 @@ export const ptBR: Translations = {
     errorGeneric: 'Falha ao carregar dados do backend.',
   },
   sections: {
+    introTitle: 'Como um App Decide o que Mostrar para Você?',
+    introDesc:
+      'Um passeio curto em palavras simples. Não precisa saber machine learning: cada termo técnico das outras abas se explica quando você clica nele.',
     playgroundTitle: 'Raio-X do Funil de Serving',
     playgroundDesc:
       'Acompanhe uma requisição de recomendação pelo lookup no Redis, recuperação Two-Tower + FAISS, filtro de catálogo e re-ranking MLP + MMR.',
@@ -41,7 +46,52 @@ export const ptBR: Translations = {
       'Compare a recuperação Two-Tower treinada com e sem correção LogQ em Recall@K, NDCG@K, cobertura de catálogo e concentração de popularidade.',
     lessonsTitle: 'Trilhas Guiadas de Aprendizado',
     lessonsDesc:
-      'Quatro trilhas práticas conectando a teoria de RecSys diretamente aos painéis ao vivo de Two-Tower, FAISS, Ranker Estágio 2 e LogQ.',
+      'Cinco trilhas práticas, da visão geral até os painéis ao vivo de Two-Tower, FAISS, Ranker Estágio 2 e LogQ.',
+  },
+  intro: {
+    leadQuestion:
+      'Você abre um app de mercado às 20h. De milhares de produtos, ele mostra dez. Como ele escolheu esses dez?',
+    leadBody:
+      'Este lab responde essa pergunta abrindo por dentro um sistema de recomendação de verdade, o mesmo tipo de máquina que os grandes apps de delivery usam. O modelo por trás de cada tela foi treinado com pedidos reais de mercado do dataset público Instacart.',
+    pathTitle: 'O caminho de uma recomendação',
+    pathIntro:
+      'Toda vez que o app monta a sua lista, os mesmos cinco passos rodam em ordem. A aba Raio-X do Funil mostra esses passos ao vivo, com os tempos reais.',
+    techLabel: 'Nome técnico: {{name}}',
+    step1Title: 'Lembrar quem você é',
+    step1Body:
+      'O app busca um resumo curto sobre você: sua categoria favorita e quanto você costuma gastar.',
+    step1Tech: 'Feature Lookup (Redis)',
+    step2Title: 'Transformar você numa lista de números',
+    step2Body:
+      'Uma rede neural pequena transforma esse resumo, mais a hora e o dia, em 32 números. Pense neles como a posição do seu gosto num mapa.',
+    step2Tech: 'User Tower',
+    step3Title: 'Achar os produtos mais perto de você nesse mapa',
+    step3Body:
+      'Cada produto já tem a sua própria posição no mesmo mapa. O sistema pega uma lista curta com os produtos mais próximos de você.',
+    step3Tech: 'Busca FAISS',
+    step4Title: 'Tirar o que não dá para pedir agora',
+    step4Body: 'Produtos de lojas fechadas neste horário saem da lista.',
+    step4Tech: 'Filtro Catálogo',
+    step5Title: 'Olhar de perto, reordenar e variar',
+    step5Body:
+      'Uma segunda rede confere cada candidato em detalhe (preço, nota, tempo de entrega, fim de semana) e reordena a lista. Uma última passada evita mostrar dez produtos do mesmo corredor.',
+    step5Tech: 'MLP Estágio 2 + MMR',
+    ideasTitle: 'Duas ideias que destravam o resto',
+    idea1Title: 'Gosto parecido, pontos próximos',
+    idea1Body:
+      'No treino, o modelo lê muitos pedidos antigos e aproxima no mapa os produtos comprados pelas mesmas pessoas. Essa posição aprendida é o que as outras abas chamam de embedding.',
+    idea2Title: 'Rápido primeiro, cuidadoso depois',
+    idea2Body:
+      'Avaliar com cuidado cada produto a cada pedido seria lento demais. Então o sistema primeiro pega uma lista curta rapidamente (recuperação) e depois gasta tempo ordenando só essa lista (ranking).',
+    nextTitle: 'Para onde ir agora',
+    nextLessonsBody:
+      'Recomendado: as trilhas guiadas explicam cada tela passo a passo, com uma pergunta rápida no final.',
+    startLessons: 'Começar a Trilha 00',
+    nextLabBody:
+      'Prefere explorar sozinho? Abra a requisição ao vivo e mude o usuário, a hora e o dia.',
+    openLab: 'Abrir o Raio-X do Funil',
+    backendNote:
+      'As abas ao vivo (Raio-X do Funil, Espaço Vetorial, Lab A/B LogQ) precisam do backend food-recsys rodando na sua máquina. Esta página e os textos das trilhas funcionam sem ele.',
   },
   lessons: {
     progressTitle: 'Progresso das Trilhas',
@@ -49,7 +99,7 @@ export const ptBR: Translations = {
     minutesLabel: '{{min}} min',
     completedBadge: 'Concluída',
     conceptTitle: 'Intuição Central',
-    relatedTerms: 'Termos-chave (passe o mouse para inspecionar)',
+    relatedTerms: 'Termos-chave (clique ou passe o mouse para ler)',
     handsOnTitle: 'Passos Práticos',
     openInLab: 'Abrir em {{tab}}',
     quizTitle: 'Check de Entendimento',
