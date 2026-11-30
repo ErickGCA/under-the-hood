@@ -15,7 +15,8 @@ describe('EmbeddingsView', () => {
       epochs: [
         {
           epoch: 0,
-          train_loss: 5.1234,
+          // food-recsys stores 0.0 as a placeholder: no training step has run yet.
+          train_loss: 0.0,
           recall_at_k: 0.04,
           ndcg_at_k: 0.02,
           points: [{ restaurant_id: 'r1', name: 'Banana', cuisine: 'produce', x: -0.5, y: 0.5 }],
@@ -37,7 +38,9 @@ describe('EmbeddingsView', () => {
     renderWithProviders(<EmbeddingsView />);
 
     expect(await screen.findByText('Epoch 0')).toBeInTheDocument();
-    expect(screen.getByText('5.1234')).toBeInTheDocument();
+    expect(screen.getByText('N/A')).toBeInTheDocument();
+    expect(screen.queryByText('0.0000')).not.toBeInTheDocument();
+    expect(screen.getByText(/Epoch 0 is the model before any training/)).toBeInTheDocument();
 
     // Scrub slider to index 1 (Epoch 12)
     const slider = screen.getByLabelText('Training Epoch');
@@ -45,6 +48,7 @@ describe('EmbeddingsView', () => {
 
     expect(screen.getByText('Epoch 12')).toBeInTheDocument();
     expect(screen.getByText('2.3456')).toBeInTheDocument();
+    expect(screen.queryByText(/Epoch 0 is the model before any training/)).not.toBeInTheDocument();
 
     // Switch to Live mode
     await user.click(screen.getByRole('button', { name: 'Live Catalog + User Vector' }));

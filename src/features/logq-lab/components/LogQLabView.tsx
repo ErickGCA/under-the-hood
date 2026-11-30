@@ -24,6 +24,10 @@ export function LogQLabView() {
   }
 
   const data = logqQuery.data;
+  // The corrected model leaning on popular items looks backwards next to the word "bias",
+  // so explain it whenever the measured results show it.
+  const correctionFavorsPopular =
+    data.with_logq.avg_recommended_popularity > data.without_logq.avg_recommended_popularity;
   const deltas: Array<{ label: string; value: number; glossary: GlossaryKey }> = [
     {
       label: t('logq.recallAtK', { k: data.k }),
@@ -62,6 +66,14 @@ export function LogQLabView() {
           })}
         </div>
       </Panel>
+
+      {correctionFavorsPopular && (
+        <Panel title={t('logq.popularityNoteTitle')}>
+          <p className="max-w-4xl text-sm leading-relaxed text-neutral-700">
+            {t('logq.popularityNoteBody', { k: data.k })}
+          </p>
+        </Panel>
+      )}
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <LogQVariantPanel k={data.k} variant={data.with_logq} />

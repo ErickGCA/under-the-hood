@@ -199,6 +199,9 @@ export const en = {
     topKMarker: 'Top-K Recommended',
     pointsShown: '{{count}} items · shared 2D PCA',
     hoverPrompt: 'Hover any point on the plot to inspect metadata and PCA coordinates.',
+    trainLossNotApplicable: 'N/A',
+    epochZeroNote:
+      'Epoch 0 is the model before any training: every product sits at a random spot, so Recall@K is about what random picks would score. There is no loss yet because no training step has run.',
     noEpochs: 'No training epoch snapshots found. Run the training pipeline first.',
     cuisineLegend: 'Top Categories',
   },
@@ -212,6 +215,9 @@ export const en = {
     deltaBadge: 'LogQ Delta',
     topItemsTitle: 'Most Frequently Recommended Items',
     shareLabel: '{{pct}}%',
+    popularityNoteTitle: 'Wait, the correction recommends more popular items?',
+    popularityNoteBody:
+      'Yes, and that is expected. Without LogQ, popular products show up so often as "wrong answers" during training that the model learns to push them away: it spreads its picks across more of the catalog but misses what people actually buy. LogQ removes that unfair penalty, so popular products get their fair score back, Recall@{{k}} rises, and coverage drops a little. The "popularity bias" being fixed is a bias in training, not in the final list.',
     insightTitle: 'Why LogQ Correction Matters',
     insightBody:
       'In-batch softmax samples popular items frequently as negatives, distorting gradients. Subtracting log(Q(item)) corrects sampling bias so the Two-Tower encoder retrieves relevant items across the catalog.',

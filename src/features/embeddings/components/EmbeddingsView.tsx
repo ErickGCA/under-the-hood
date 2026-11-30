@@ -32,6 +32,9 @@ export function EmbeddingsView({ liveFunnel }: EmbeddingsViewProps) {
   const epochs = useMemo(() => epochsQuery.data?.epochs ?? [], [epochsQuery.data]);
   const safeEpochIndex = Math.min(epochIndex, Math.max(0, epochs.length - 1));
   const activeEpoch = epochs[safeEpochIndex];
+  // food-recsys captures Epoch 0 before any gradient step and stores train_loss as a 0.0
+  // placeholder, so showing "0.0000" would read as a perfect model instead of "not trained yet".
+  const isUntrainedEpoch = activeEpoch?.epoch === 0;
 
   useEffect(() => {
     if (!isPlaying || mode !== 'timemachine' || epochs.length <= 1) {
@@ -117,7 +120,9 @@ export function EmbeddingsView({ liveFunnel }: EmbeddingsViewProps) {
                 <div>
                   <span className="text-neutral-500">{t('embeddings.trainLoss')}: </span>
                   <span className="font-semibold text-neutral-950">
-                    {activeEpoch.train_loss.toFixed(4)}
+                    {isUntrainedEpoch
+                      ? t('embeddings.trainLossNotApplicable')
+                      : activeEpoch.train_loss.toFixed(4)}
                   </span>
                 </div>
                 <div>
@@ -164,6 +169,12 @@ export function EmbeddingsView({ liveFunnel }: EmbeddingsViewProps) {
                 ))}
               </div>
             </div>
+
+            {isUntrainedEpoch && (
+              <p className="border-t border-neutral-100 pt-3 text-xs leading-relaxed text-neutral-600">
+                {t('embeddings.epochZeroNote')}
+              </p>
+            )}
           </div>
         </Panel>
       )}
