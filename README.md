@@ -6,7 +6,7 @@ Built with **Vite + React + TypeScript (`strict`) + Tailwind CSS v4 + TanStack Q
 
 ![Under the Hood - Funnel X-Ray](docs/assets/funnel-playground.png)
 
-Additional views: [2D Embedding Space & Time Machine](docs/assets/embeddings-time-machine.png), [LogQ A/B Lab](docs/assets/logq-ab-lab.png), and [Guided Learning Tracks](docs/assets/learning-tracks.png).
+Additional views: [Start Here](docs/assets/start-here.png), [2D Embedding Space & Time Machine](docs/assets/embeddings-time-machine.png), [LogQ A/B Lab](docs/assets/logq-ab-lab.png), and [Guided Learning Tracks](docs/assets/learning-tracks.png).
 
 ## Tracks
 
